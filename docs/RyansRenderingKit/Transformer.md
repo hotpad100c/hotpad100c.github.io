@@ -1,5 +1,7 @@
 ---
 permalink: /RyansRenderingKit/Transformer/
+title: Transformer
+createTime: 2026/12/08 00:16:49
 ---
 
 # Transformer 系统
@@ -23,16 +25,31 @@ Transformer 系统支持三种变换层级：**世界（world）**、**本地（
 
 ## DefaultTransformer（默认变换器）
 
-> 所有变换器的父类，默认的变换器。
+> 所有变换器的父类，默认的变换器。通过 `shape.getTransformer()` 或 transform 回调的参数获得。
 
 - **关键方法**：
-  - `syncLastToTarget()`：同步所有层的目标值到当前值（跳过动画）。
+  - `getShape()`：返回所属的形状。
+  - `getTickDelta()`：当前帧的 tick 插值进度，用于和玩家、实体等的插值位置对齐。
+  - `syncLastToTarget()`：把所有层的当前值直接同步为目标值（跳过插值动画）。也可以只同步某一项，例如 `transformer.world.position.syncLastToTarget()`。
   - **Getter/Setter**：
-    - `getShapeWorldPivot(boolean lerp)`、`setShapeWorldPivot(Vec3 v)`：世界位置。    
+    - `getShapeWorldPivot(boolean lerp)`、`setShapeWorldPivot(Vec3 v)`：世界位置。
     - `getShapeWorldScale(boolean lerp)`、`setShapeWorldScale(Vec3 v)`：世界缩放。
     - `getShapeWorldRotation(boolean lerp)`、`setShapeWorldRotation(Quaternionf q)` 或 `setShapeWorldRotationDegrees(float x, y, z)`：世界旋转。
-    - 类似方法用于 local 和 matrix 层。
-    - 简便 getter 如 `getWorldPivot()`（默认 lerp=true，lerp 为 true 时返回插值值）
+    - local 层与 matrix 层有同名方法：`setShapeLocalPivot`、`setShapeMatrixRotationDegrees` 等。
+    - 简便 getter 如 `getWorldPivot()`、`getLocalScale()`、`getMatrixRotation()`，返回插值后的值（等价于 `lerp = true`）。
+    - `world()`、`local()`、`matrix()`：直接取得对应的 `TransformLayer`。
+
+## Shape 上的快捷方法
+
+常用的变换也可以直接在形状上调用，不必先取得 transformer：
+
+| 方法 | 对应层 |
+| --- | --- |
+| `setWorldPosition(Vec3)` / `setWorldRotation(Vector3f)` / `setWorldScale(Vec3)` | world |
+| `setLocalPosition(Vec3)` / `setLocalRotation(Vector3f)` / `setLocalScale(Vec3)` | local |
+| `setRenderPivot(Vec3)` / `setRenderRotation(Vector3f)` / `setRenderScale(Vec3)` | matrix |
+
+旋转使用角度制。每个方法都有对应的 `forceSet...` 版本，例如 `forceSetWorldPosition`：它会立即跳到目标值，不经过插值。适合拖拽、传送这类需要形状精确跟手的场景。
 
 ## TransformLayer（单层变换）
 
@@ -50,7 +67,7 @@ Transformer 系统支持三种变换层级：**世界（world）**、**本地（
 
 ## ModelInfoLayer 及其子类
 
-> 用于管理图形的位置，旋转和缩放意外的模型信息。
+> 用于管理图形位置、旋转和缩放以外的模型信息。
 
 - **子类**（路径在 `shapeModelInfoTransformer` 目录）：
   - **BoxModelInfo**：管理盒形尺寸（Vec3Transformer dimension）。
@@ -61,9 +78,9 @@ Transformer 系统支持三种变换层级：**世界（world）**、**本地（
 ## 形状特定 Transformer 子类
 
 DefaultTransformer 被扩展以支持形状特定逻辑：
-- **BoxTransformer**：用于盒状体管理。
+- **BoxTransformer**：添加 BoxModelInfo，用 `setDimension(Vec3)` 改变盒子尺寸。
 - **CylinderTransformer**：添加 CircleModelInfo 和 FloatTransformer（height），用于圆柱和圆锥体。
-- **FaceCircleTransformer**：添加 CircleModelInfo。用于圆面与球体。
+- **FaceCircleTransformer**：添加 CircleModelInfo（`setRadius`、`setSegment`）。用于圆面与球体。
 - **LineCircleTransformer**：添加 CircleModelInfo 和 LineModelInfo。
 - **SimpleLineTransformer**：添加 LineModelInfo（用于线宽）。
-- **TwoPointsLineTransformer**：添加 TwoPointLineModelInfo（起点、终点、线宽）。
+- **TwoPointsLineTransformer**：添加 TwoPointLineModelInfo（`setStart`、`setEnd`、`setWidth`）。

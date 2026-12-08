@@ -6,12 +6,10 @@ config:
   - type: doc-hero
     full: false
     hero:
-
       name: Ryan'sRenderingKit
       text: 化繁为简
       tagline: 一个面向对象的渲染支持库
       image: https://i.imgur.com/2FlFolC.png
-    
       actions:
         - theme: brand
           text: 快速开始
@@ -21,8 +19,11 @@ config:
           link: https://github.com/hotpad100c/ryansrenderingkit/tree/MultiVersion
         - theme: alt
           text: Maven仓库
-          link: https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit
+          link: >-
+            https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit
   - type: custom
+title: Overview
+createTime: 2026/12/08 00:16:49
 ---
 <script setup>
 import RepoCard from 'vuepress-theme-plume/features/RepoCard.vue'
@@ -38,7 +39,7 @@ Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提�
 
 这将复杂的三维图形渲染过程抽象成简单直观的对象操作，让开发者能够无需关心图形行为之外的其它细节。
 
-该库可以在 ==1.17 到 26.1== 版本的所有 Minecraft 中运行。 
+该库可以在 ==1.17 到 26.3== 版本的所有 Minecraft 中运行。 
 
 ::::
 
@@ -48,9 +49,9 @@ Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提�
 
 ::: timeline
 
-- 申明
+- 声明
 
-  使用链式构建器构建一个形状，将其注册到 ShapeManagers 系统中。
+  使用链式构建器构建一个形状，通过 `ShapeRegistry.add` 加入世界，拿到它的 `ShapeHandle`。
 
 - 操纵
 
@@ -58,6 +59,6 @@ Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提�
 
 - 释放
 
-  在图形不再使用时，调用其 discard 方法 或 直接将其从 ShapeManagers 中移除。
+  在图形不再使用时，调用 `handle.remove()`，或通过 `ShapeRegistry.remove` 按 ID 移除。
 
 :::

@@ -1,5 +1,7 @@
 ---
 permalink: /RyansRenderingKit/QuickStart/
+title: QuickStart
+createTime: 2026/12/08 00:16:49
 ---
 
 # 快速开始
@@ -12,7 +14,7 @@ permalink: /RyansRenderingKit/QuickStart/
 如果你使用 Architectury Loom / Fabric Loom，这里通常已经包含：
 
 ```gradle
-repositories
+repositories {
     mavenCentral()
 }
 ```
@@ -35,86 +37,167 @@ dependencies {
 `版本号` 请前往最新版本页面查看：
 [https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit](https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit)
 
+## 2. 基础操作
 
-## 3. 基础操作
+### 添加形状
 
-### 注册形状
-
-要向世界中添加形状，请调用 `ShapeManagers.addShape(...)`，并传入一个 `ResourceLocation` 标识符和构建好的形状：
+用 `ShapeGenerator` 构建形状，再调用 `ShapeRegistry.add(id, shape)` 把它加入世界：
 
 ```java
-// 创建并添加一个酷炫的球体
-SphereShape coolSphere =
-		ShapeGenerator.sphere()
+SphereShape coolSphere = ShapeGenerator.generateSphere()
         .pos(new Vec3(100, 70, 100))
         .radius(2.5f)
         .color(Color.BLUE)
-        .build()
+        .build(RenderHint.DYNAMIC);
 
-ShapeManagers.addShape(
-    ResourceLocation.fromNamespaceAndPath("my_mod", "cool_sphere"),
-    coolSphere
+ShapeHandle handle = ShapeRegistry.add(
+        Compat.id("my_mod", "cool_sphere"),
+        coolSphere
 );
-
 ```
-:::info
-每个形状都需要一个唯一 ID（ResourceLocation 类型，格式如 modid:path/to/shape），这个 ID 确保形状不会重复注册或冲突，且可被追踪。
-:::
-调用 `addShape(id, Shape)`时，图形将长期保存，直到被移除。此外，也可以调`addShape(shape)` 进行**匿名形状**注册，这样的图形是一次性的，**会在首次渲染后被自动移除**。
 
-### 操作形状
-
-#### 默认tick逻辑
-
-我们创建好了图形，并拿到了它的实例，是时候充分利用它提供的功能了。
-你现在可以认为，你持有的图形是一个真实存在于世界中的对象，就像实体，方块一样。
-
-这个是实例有自己的tick回调函数，它叫`transformer`,它每帧执行一次。
-
-:::info
-仅有渲染模式为非 `BUFFERED `模式的图形可以这样操作。
-:::
-
-为了使用这个回调，你需要在构建时加入这一行：
+`add` 返回一个 `ShapeHandle`。它持有形状的 ID 与实例，之后可以用它移除形状：
 
 ```java
-SphereShape coolSphere =
-		ShapeGenerator.sphere()
-		//已有的其它构建参数...
-        .transform(transformer->{// [!code ++]
-								// [!code ++]
-		})						// [!code ++]
-        //已有的其它构建参数...
-        .build();
+handle.id();      // 形状的 ID
+handle.shape();   // 形状实例
+handle.remove();  // 移除形状及其子形状
 ```
 
-现在，你可以通过回调函数传入的`transformer`控制该图形每帧的逻辑。此外，你可以从`transformer.getShape()`拿到图形实例本身，进行更多的操控。
+:::info
+每个形状都由一个 ID 标识（格式如 `modid:path/to/shape`）。用已存在的 ID 再次 `add`，会替换掉原来的形状。
+`Compat.id(namespace, path)` 在所有支持的版本上都能创建这个 ID，无需关心当前版本使用的是 `ResourceLocation` 还是 `Identifier`。
+:::
+
+ID 是可选的。不关心 ID 时，可以使用：
+
+| 方法 | 作用 |
+| --- | --- |
+| `ShapeRegistry.add(shape)` | 以自动生成的 ID 添加，形状一直存在，直到被移除 |
+| `ShapeRegistry.addTransient(shape)` | 只绘制一帧，之后自动移除。适合每帧重新提交的临时图形 |
+
+:::warning
+所有对形状的添加、移除和修改都必须在客户端（渲染）线程上进行，否则 `ShapeRegistry` 会抛出 `IllegalStateException`。
+:::
+
+### 渲染提示（RenderHint）
+
+构建形状时，`build(RenderHint)` 决定它的绘制方式：
+
+| RenderHint | 绘制方式 | 适合 |
+| --- | --- | --- |
+| `DYNAMIC` | 每帧重新生成顶点 | 会移动、旋转、变形、变色的形状 |
+| `STATIC` | 加入时构建一次并缓存到显存，之后直接复用 | 数量多、长期不变的形状，例如区域标记、范围框 |
+
+`STATIC` 形状按所在位置被分组到 64×64×64 的区域中，每个区域一份缓存。加入或移除一个形状时，只会重建它所在的区域。要更新一个 `STATIC` 形状，用同一个 ID 重新 `add` 即可。
 
 :::tip
-如果你持有图形实例，你也可以在其它逻辑循环内自由地操作图形。
+文本、方块、物品、实体形状由 Minecraft 自身的渲染器绘制，直接调用无参的 `build()`。
 :::
-#### 变位 / 变形
 
-每个图形都拥有一个对应的 `Transformer`（或其子类）实例，用于描述和控制图形自身的可变属性。  
-例如，正方体线框图形的 `Transformer` 可以控制线条粗细；球体图形的 `Transformer` 则可以控制分段数、半径等参数。
+### 每帧逻辑：transform 回调
 
-只要你持有图形实例，就可以在任意逻辑体系中自由修改这些属性，从而实时影响图形在下一帧中的表现形式。
+形状可以拥有一个每帧执行一次的回调，在构建时通过 `.transform(...)` 设置：
+
+```java
+SphereShape coolSphere = ShapeGenerator.generateSphere()
+        //其它构建参数...
+        .transform(transformer -> {                       // [!code ++]
+            float time = Minecraft.getInstance().level.getGameTime(); // [!code ++]
+            transformer.setShapeWorldRotationDegrees(0, time * 3, 0); // [!code ++]
+        })                                                // [!code ++]
+        .build(RenderHint.DYNAMIC);
+```
+
+回调传入该形状的 `transformer`，通过它控制形状每一帧的位置、旋转、缩放和模型参数；`transformer.getShape()` 返回形状实例本身。
+
+:::info
+`STATIC` 形状只在构建缓存时执行一次回调。需要每帧运动的形状请使用 `DYNAMIC`。
+:::
+
+构建之后也可以替换回调：
+
+```java
+coolSphere.setTransformFunction(t -> { /* ... */ });
+```
+
+:::tip
+持有形状实例时，也可以在任何其它逻辑（tick 事件、命令、网络包处理等）中直接修改它，只要是在客户端线程上。
+:::
+
+### 变位 / 变形
+
+每个形状都拥有一个 `Transformer`（或其子类），描述并控制形状的可变属性：位置、旋转、缩放，以及半径、分段数、线宽等模型参数。修改它们会在下一帧生效，并在新旧值之间平滑插值。
+
+`Shape` 本身也提供了常用的快捷方法：
+
+```java
+shape.setWorldPosition(new Vec3(0, 80, 0));        // 平滑移动到目标位置
+shape.forceSetWorldPosition(new Vec3(0, 80, 0));   // 立即跳到目标位置，不插值
+shape.setWorldRotation(new Vector3f(0, 45, 0));    // 角度制
+shape.setLocalScale(new Vec3(2, 2, 2));
+```
 
 <LinkCard title="变换器" href="/RyansRenderingKit/Transformer/" description="变换器特性介绍" />
 
+### 外观与状态
 
-#### 存储数据
+```java
+shape.setBaseColor(new Color(255, 0, 0, 128));  // 基础颜色（含透明度）
+shape.getBaseColor();
 
-每个图形实例内部都维护了一个 `Map<String, Object>` 结构，用于存储自定义数据。  
-你可以通过 `putCustomData()` 与 `getCustomData()` 方法自由地写入和读取这些数据，其中 `String` 作为键，用于标识不同的数据项。
+shape.disable();   // 暂停绘制和 transform 回调，形状仍保留在世界中
+shape.enable();
+shape.enabled();
+
+shape.isSeeThrough();  // 是否穿墙可见
+shape.isTransient();   // 是否为一帧形状
+shape.getId();
+```
+
+### 父子层级
+
+形状可以组成层级。子形状跟随父形状的世界变换，在此基础上叠加自己的变换：
+
+```java
+parent.addChild(child);        // 或 child.setParent(parent)
+
+ShapeRegistry.add(Compat.id("my_mod", "solar/sun"), parent);
+ShapeRegistry.add(Compat.id("my_mod", "solar/earth"), child);
+```
+
+- 子形状同样需要通过 `ShapeRegistry.add` 加入，才会被绘制。
+- 移除父形状时，它的所有子形状会一起被移除。
+- `child.setParent(null)` 让子形状脱离层级。
+- `getParent()`、`getChildren()` 用于遍历层级。
+
+### 视线检测
+
+`shape.isPlayerLookingAt()` 从相机沿视线方向发出射线，与形状当前的世界空间模型求交：
+
+```java
+if (shape.isPlayerLookingAt().hit) {
+    shape.setBaseColor(Color.YELLOW);
+}
+```
+
+### 存储数据
+
+每个形状内部维护一张以 `String` 为键的数据表，用于挂载自定义状态：
+
+```java
+shape.putCustomData("isHolding", true);
+boolean holding = shape.getCustomData("isHolding", false);  // 第二个参数为默认值
+shape.removeCustomData("isHolding");
+```
 
 ### 移除形状
 
-你可以通过`ShapeManagers.removeShape(id)`移除指定图形，或`ShapeManagers.removeShapes(rootID)`进行批量移除。
-如果你已经持有图形实例本身，可以调用其`discard`方法自动完成上述操作。
-
 ```java
-ShapeManagers.removeShape(ResourceLocation.fromNamespaceAndPath("my_mod", "cool_sphere"));
-
-coolSphere.discard();
+handle.remove();                                              // 通过 ShapeHandle
+coolSphere.discard();                                         // 通过形状实例
+ShapeRegistry.remove(Compat.id("my_mod", "cool_sphere"));     // 通过 ID
+ShapeRegistry.removeAll(Compat.id("my_mod", "solar"));        // 移除 my_mod:solar 及其下所有 my_mod:solar/... 形状
 ```
+
+`removeAll` 按 ID 路径分组移除，适合给同一功能的形状共用一个前缀，例如 `my_mod:selection/...`，需要时一次清空。

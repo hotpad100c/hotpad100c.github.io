@@ -1,10 +1,34 @@
 ---
 permalink: /RyansRenderingKit/Examples/
+title: Examples
+createTime: 2026/12/08 00:16:49
 ---
 
 # 示例与参考
 
 本篇展示了 [Ryan's Rendering Kit 中所有的测试图形示例。](https://github.com/hotpad100c/ryansrenderingkit/blob/MultiVersion/src/main/java/ml/mypals/ryansrenderingkit/test/Debug.java)
+
+每个示例都通过 `ShapeRegistry.add(Compat.id("ryansrenderingkit", "test/..."), shape)` 加入世界；全部示例共用 `test/` 前缀，因此 `ShapeRegistry.removeAll(Compat.id("ryansrenderingkit", "test"))` 可以一次清空。
+
+以第一个示例为例，完整的构建与注册代码如下；后文只列出各示例的参数与 transform 回调。
+
+```java
+ShapeRegistry.add(
+        Compat.id("ryansrenderingkit", "test/demo_face_circle"),
+        ShapeGenerator.generateFaceCircle()
+                .pos(pos)
+                .radius(2.0f)
+                .segments(64)
+                .axis(CircleLikeShape.CircleAxis.Y)
+                .color(randomColor())
+                .seeThrough(false)
+                .transform(t -> {
+                    float time = client.getGameTime();
+                    t.setShapeWorldRotationDegrees(0, time * 3, 0);
+                })
+                .build(RenderHint.DYNAMIC)
+);
+```
 
 ## 基础图形
 
@@ -14,7 +38,7 @@ permalink: /RyansRenderingKit/Examples/
 
 @tab:active 面圆形
 
-**资源位置**: `ryansrenderingkit:test/demo_face_circle`
+**ID**: `ryansrenderingkit:test/demo_face_circle`
 
 **图形类型**: 填充圆形（Face Circle）
 
@@ -25,7 +49,7 @@ permalink: /RyansRenderingKit/Examples/
 - **轴向**: Y轴（CircleAxis.Y）
 - **颜色**: 随机颜色
 - **透视**: 否（seeThrough = false）
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -38,7 +62,7 @@ t.setShapeWorldRotationDegrees(0, time * 3, 0);
 
 @tab 线圆形
 
-**资源位置**: `ryansrenderingkit:test/demo_line_circle`
+**ID**: `ryansrenderingkit:test/demo_line_circle`
 
 **图形类型**: 线框圆形（Line Circle）
 
@@ -50,7 +74,7 @@ t.setShapeWorldRotationDegrees(0, time * 3, 0);
 - **线宽**: 3.0f
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BUFFERED
+- **RenderHint**: STATIC
 
 **变换效果**:
 ```java
@@ -67,7 +91,7 @@ t.setShapeWorldRotationDegrees(time * 4, 0, 0);
 t.setShapeWorldPivot(new Vec3(t.getWorldPivot().x(), 0, offset * 1));
 ```
 
-复杂的组合旋转效果：同时进行本地和世界旋转，并且锚点随正弦波动。
+组合本地旋转与世界旋转，并偏移世界锚点。作为 `STATIC` 形状，回调在构建缓存时执行，形状以当时的姿态被缓存下来，之后不再产生逐帧开销。
 
 :::
 
@@ -77,7 +101,7 @@ t.setShapeWorldPivot(new Vec3(t.getWorldPivot().x(), 0, offset * 1));
 
 @tab:active 基础球体
 
-**资源位置**: `ryansrenderingkit:test/demo_sphere`
+**ID**: `ryansrenderingkit:test/demo_sphere`
 
 **图形类型**: 球体（Sphere）
 
@@ -87,7 +111,7 @@ t.setShapeWorldPivot(new Vec3(t.getWorldPivot().x(), 0, offset * 1));
 - **分段数**: 32
 - **颜色**: 随机颜色
 - **透视**: 是（seeThrough = true）
-- **渲染类型**: BUFFERED
+- **RenderHint**: STATIC
 
 **变换效果**:
 ```java
@@ -96,11 +120,11 @@ float time = client.getGameTime();
 t.setShapeWorldRotationDegrees(time * 2, time * 3, 0);
 ```
 
-同时绕X轴和Y轴旋转，创造复杂的旋转效果。
+`STATIC` 形状：构建缓存时按当时的时间设置一次 X、Y 轴旋转，之后直接复用缓存绘制。
 
 @tab 父球体（带动画）
 
-**资源位置**: `ryansrenderingkit:test/demo_sphere_2`
+**ID**: `ryansrenderingkit:test/demo_sphere_2`
 
 **图形类型**: 球体（父级）
 
@@ -110,7 +134,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, 0);
 - **分段数**: 6（低多边形）
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -128,7 +152,7 @@ t.setShapeWorldPivot(new Vec3(worldPivot.x, 0 + yOffset, worldPivot.z));
 
 @tab 中间子球体
 
-**资源位置**: `ryansrenderingkit:test/demo_sphere_2_child`
+**ID**: `ryansrenderingkit:test/demo_sphere_2_child`
 
 **图形类型**: 球体（子级 - 第一层）
 
@@ -138,7 +162,7 @@ t.setShapeWorldPivot(new Vec3(worldPivot.x, 0 + yOffset, worldPivot.z));
 - **分段数**: 3（极低多边形）
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **父子关系**: `s1.addChild(s2)` - 作为 demo_sphere_2 的子对象
 
@@ -153,7 +177,7 @@ t.setShapeWorldRotationDegrees(0, time * 6, 0);
 
 @tab 最小子球体（交互式）
 
-**资源位置**: `ryansrenderingkit:test/demo_sphere_3_child`
+**ID**: `ryansrenderingkit:test/demo_sphere_3_child`
 
 **图形类型**: 球体（子级 - 第二层）
 
@@ -163,7 +187,7 @@ t.setShapeWorldRotationDegrees(0, time * 6, 0);
 - **分段数**: 5
 - **颜色**: 随机颜色
 - **透视**: 是
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **父子关系**: `s2.addChild(s3)` - 作为 demo_sphere_2_child 的子对象
 
@@ -171,12 +195,12 @@ t.setShapeWorldRotationDegrees(0, time * 6, 0);
 ```java
 float time = client.getGameTime();
 // 玩家视线检测
-if (t.shape.isPlayerLookingAt().hit) {
+if (t.getShape().isPlayerLookingAt().hit) {
     // 被看着时变为黄色
-    t.shape.baseColor = new Color(255, 234, 0, 100);
+    t.getShape().setBaseColor(new Color(255, 234, 0, 100));
 } else {
     // 未被看着时为品红色
-    t.shape.baseColor = new Color(255, 0, 251, 100);
+    t.getShape().setBaseColor(new Color(255, 0, 251, 100));
 }
 ```
 
@@ -190,7 +214,7 @@ if (t.shape.isPlayerLookingAt().hit) {
 
 @tab:active OBJ模型（可抓取）
 
-**资源位置**: `ryansrenderingkit:test/demo_obj_model`
+**ID**: `ryansrenderingkit:test/demo_obj_model`
 
 **图形类型**: OBJ模型
 
@@ -199,14 +223,14 @@ if (t.shape.isPlayerLookingAt().hit) {
 - **模型文件**: `ryansrenderingkit:models/monkey.obj`（Blender猴头）
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
 float time = client.getGameTime();
 // 基础旋转
 transformer.setShapeWorldRotationDegrees(0, time * 5, 0);
-Shape shape = transformer.shape;
+Shape shape = transformer.getShape();
 
 // 视线检测和鼠标抓取逻辑
 if (shape.isPlayerLookingAt().hit) {
@@ -234,12 +258,12 @@ if (shape.isPlayerLookingAt().hit) {
     }
     
     // 被看着时为红色
-    shape.baseColor = new Color(255, 0, 72, 100);
+    shape.setBaseColor(new Color(255, 0, 72, 100));
 } else {
     if (shape.getCustomData("isHolding", false))
         shape.putCustomData("isHolding", false);
     // 未被看着时为绿色
-    shape.baseColor = new Color(0, 255, 72, 100);
+    shape.setBaseColor(new Color(0, 255, 72, 100));
 }
 ```
 
@@ -250,7 +274,7 @@ if (shape.isPlayerLookingAt().hit) {
 
 @tab OBJ模型轮廓线
 
-**资源位置**: `ryansrenderingkit:test/demo_obj_outline`
+**ID**: `ryansrenderingkit:test/demo_obj_outline`
 
 **图形类型**: OBJ模型轮廓（Outline）
 
@@ -260,7 +284,7 @@ if (shape.isPlayerLookingAt().hit) {
 - **线宽**: 4.0f
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -269,10 +293,10 @@ float time = client.getGameTime();
 t.setShapeWorldRotationDegrees(0, time * 5, 0);
 
 // 视线检测改变颜色
-if (t.shape.isPlayerLookingAt().hit) {
-    t.shape.baseColor = new Color(255, 0, 72, 100);  // 红色
+if (t.getShape().isPlayerLookingAt().hit) {
+    t.getShape().setBaseColor(new Color(255, 0, 72, 100));  // 红色
 } else {
-    t.shape.baseColor = new Color(0, 255, 72, 100);  // 绿色
+    t.getShape().setBaseColor(new Color(0, 255, 72, 100));  // 绿色
 }
 ```
 
@@ -286,7 +310,7 @@ if (t.shape.isPlayerLookingAt().hit) {
 
 @tab:active 实心圆锥（动态分段）
 
-**资源位置**: `ryansrenderingkit:test/demo_cone`
+**ID**: `ryansrenderingkit:test/demo_cone`
 
 **图形类型**: 圆锥体（Cone）
 
@@ -298,7 +322,7 @@ if (t.shape.isPlayerLookingAt().hit) {
 - **轴向**: Y轴
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -311,10 +335,10 @@ double f = (Math.sin(time * 0.1) + 1) / 2;
 int seg = (int) (3 + f * 20 - 3);
 
 // 视线检测改变颜色
-if (t.shape.isPlayerLookingAt().hit) {
-    t.shape.baseColor = new Color(0, 255, 149, 100);  // 青绿色
+if (t.getShape().isPlayerLookingAt().hit) {
+    t.getShape().setBaseColor(new Color(0, 255, 149, 100));  // 青绿色
 } else {
-    t.shape.baseColor = new Color(136, 136, 136, 100);  // 灰色
+    t.getShape().setBaseColor(new Color(136, 136, 136, 100));  // 灰色
 }
 
 t.setSegment(Math.max(3, seg));
@@ -324,7 +348,7 @@ t.setSegment(Math.max(3, seg));
 
 @tab 线框圆锥
 
-**资源位置**: `ryansrenderingkit:test/demo_cone_wire`
+**ID**: `ryansrenderingkit:test/demo_cone_wire`
 
 **图形类型**: 圆锥体线框（Cone Wireframe）
 
@@ -337,7 +361,7 @@ t.setSegment(Math.max(3, seg));
 - **颜色**: 随机颜色
 - **透视**: 否
 - **线宽**: 3
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -361,7 +385,7 @@ t.setSegment(Math.max(3, seg));
 
 @tab:active 实心圆柱（多重锚点）
 
-**资源位置**: `ryansrenderingkit:test/demo_cylinder`
+**ID**: `ryansrenderingkit:test/demo_cylinder`
 
 **图形类型**: 圆柱体（Cylinder）
 
@@ -373,7 +397,7 @@ t.setSegment(Math.max(3, seg));
 - **轴向**: Z轴
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -394,7 +418,7 @@ t.setShapeWorldPivot(new Vec3(fixedCylX, 0, offset * 1));
 
 @tab 线框圆柱
 
-**资源位置**: `ryansrenderingkit:test/demo_cylinder_wire`
+**ID**: `ryansrenderingkit:test/demo_cylinder_wire`
 
 **图形类型**: 圆柱体线框（Cylinder Wireframe）
 
@@ -406,7 +430,7 @@ t.setShapeWorldPivot(new Vec3(fixedCylX, 0, offset * 1));
 - **轴向**: Z轴
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -425,7 +449,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 5, 0);
 
 @tab:active 单线段
 
-**资源位置**: `ryansrenderingkit:test/demo_line`
+**ID**: `ryansrenderingkit:test/demo_line`
 
 **图形类型**: 线段（Line）
 
@@ -435,7 +459,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 5, 0);
 - **线宽**: 3.0f
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -450,7 +474,7 @@ t.setEnd(new Vec3(linex + 2, 4 + (float) Math.sin(time * 0.1) * 2, 0));
 
 @tab 条带线（螺旋）
 
-**资源位置**: `ryansrenderingkit:test/demo_strip_line`
+**ID**: `ryansrenderingkit:test/demo_strip_line`
 
 **图形类型**: 条带线（Strip Line）
 
@@ -459,7 +483,7 @@ t.setEnd(new Vec3(linex + 2, 4 + (float) Math.sin(time * 0.1) * 2, 0));
 - **线宽**: 2.0f
 - **颜色**: 随机颜色
 - **透视**: 否
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -498,7 +522,7 @@ ArrayList<Vec3> generateSpiral(float centerX, int segments,
 
 @tab:active 面盒子
 
-**资源位置**: `ryansrenderingkit:test/demo_box_face`
+**ID**: `ryansrenderingkit:test/demo_box_face`
 
 **图形类型**: 盒子面（Box Face）
 
@@ -508,7 +532,7 @@ ArrayList<Vec3> generateSpiral(float centerX, int segments,
 - **颜色**: 随机颜色
 - **透视**: 否
 - **构造类型**: CENTER_AND_DIMENSIONS（中心点+尺寸）
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -519,9 +543,31 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
 
 创造一个在空中翻转的立方体。
 
+@tab 动态尺寸盒子
+
+**ID**: `ryansrenderingkit:test/demo_box_growing` 与 `ryansrenderingkit:test/demo_box_growing_target`
+
+**图形类型**: 盒子面（Box Face）+ 盒子线框（Box Wireframe）
+
+**配置参数**:
+- **位置**: 两者中心相同
+- **面盒子尺寸**: 在 Vec3(2, 2, 2) 与 Vec3(4, 4, 4) 之间切换
+- **线框盒子尺寸**: Vec3(4, 4, 4)，白色，边缘宽度 2.0f
+- **构造类型**: CENTER_AND_DIMENSIONS
+- **RenderHint**: DYNAMIC
+
+**变换效果**:
+```java
+// 每 40 tick 在两种尺寸之间切换
+boolean big = (client.getGameTime() / 40) % 2 == 0;
+t.setDimension(big ? new Vec3(4, 4, 4) : new Vec3(2, 2, 2));
+```
+
+尺寸变化经过插值，面盒子会平滑地胀大到线框盒子的大小，再缩回去。
+
 @tab 线框盒子
 
-**资源位置**: `ryansrenderingkit:test/demo_box_wire`
+**ID**: `ryansrenderingkit:test/demo_box_wire`
 
 **图形类型**: 盒子线框（Box Wireframe）
 
@@ -531,7 +577,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
 - **颜色**: 随机颜色
 - **透视**: 否
 - **构造类型**: CORNERS（两个角点定义）
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -544,7 +590,7 @@ t.setShapeWorldRotationDegrees(0, time * 4, 0);
 
 @tab 面+线盒子
 
-**资源位置**: `ryansrenderingkit:test/demo_wireframed_box`
+**ID**: `ryansrenderingkit:test/demo_wireframed_box`
 
 **图形类型**: 带线框的盒子（Wireframed Box）
 
@@ -556,7 +602,7 @@ t.setShapeWorldRotationDegrees(0, time * 4, 0);
 - **面透视**: 否
 - **线透视**: 否
 - **构造类型**: CORNERS
-- **渲染类型**: BATCH
+- **RenderHint**: DYNAMIC
 
 **变换效果**:
 ```java
@@ -575,7 +621,7 @@ t.setShapeWorldRotationDegrees(time * 1.5f, time * 2.5f, time * 0.5f);
 
 @tab:active 公告牌文本
 
-**资源位置**: `ryansrenderingkit:test/demo_text1`
+**ID**: `ryansrenderingkit:test/demo_text1`
 
 **图形类型**: 文本（Text Shape）
 
@@ -608,7 +654,7 @@ t.setShapeMatrixPivot(
 
 @tab 距离测量文本
 
-**资源位置**: `ryansrenderingkit:test/demo_t1`
+**ID**: `ryansrenderingkit:test/demo_t1`
 
 **图形类型**: 动态文本标签
 
@@ -624,8 +670,8 @@ t.setShapeMatrixPivot(
 **变换效果**:
 ```java
 // 获取线段的起点和终点
-Vec3 start = ((TwoPointsLineShape.TwoPointsLineTransformer) line.transformer).getStart(true);
-Vec3 end = ((TwoPointsLineShape.TwoPointsLineTransformer) line.transformer).getEnd(true);
+Vec3 start = ((TwoPointsLineShape.TwoPointsLineTransformer) line.getTransformer()).getStart(true);
+Vec3 end = ((TwoPointsLineShape.TwoPointsLineTransformer) line.getTransformer()).getEnd(true);
 Entity player = Minecraft.getInstance().player;
 if (player == null) return;
 
@@ -653,8 +699,8 @@ t.setShapeWorldPivot(finalPos);
 t.world.syncLastToTarget();
 
 // 计算并显示距离
-double d = anchor1.transformer.getWorldPivot().distanceTo(anchor2.transformer.getWorldPivot());
-((TextShape) t.shape).setText(1, "Distance : " + String.format("%.2f", d));
+double d = anchor1.getTransformer().getWorldPivot().distanceTo(anchor2.getTransformer().getWorldPivot());
+((TextShape) t.getShape()).setText(0, "Distance : " + String.format("%.2f", d));
 ```
 
 **功能**: 显示两个可移动锚点之间的实时距离测量。
@@ -667,14 +713,14 @@ double d = anchor1.transformer.getWorldPivot().distanceTo(anchor2.transformer.ge
 
 @tab:active 方块形状（可抓取）
 
-**资源位置**: `ryansrenderingkit:test/demo_block_shape`
+**ID**: `ryansrenderingkit:test/demo_block_shape`
 
 **图形类型**: 方块形状（Block Shape）
 
 **配置参数**:
 - **位置**: 动态计算
 - **方块**: Blocks.GLASS.defaultBlockState()（玻璃方块）
-- **光照**: FULL_BLOCK（完全亮度）
+- **光照**: `light(240)`（完全亮度）
 
 **变换效果**:
 使用 `handleMouseGrab()` 函数实现鼠标抓取功能。
@@ -683,7 +729,7 @@ double d = anchor1.transformer.getWorldPivot().distanceTo(anchor2.transformer.ge
 
 @tab 物品形状（可抓取）
 
-**资源位置**: `ryansrenderingkit:test/demo_item_shape`
+**ID**: `ryansrenderingkit:test/demo_item_shape`
 
 **图形类型**: 物品形状（Item Shape）
 
@@ -691,7 +737,7 @@ double d = anchor1.transformer.getWorldPivot().distanceTo(anchor2.transformer.ge
 - **位置**: 动态计算
 - **物品**: Items.DRAGON_EGG（龙蛋）
 - **显示上下文**: ItemDisplayContext.FIXED
-- **光照**: FULL_BLOCK
+- **光照**: `light(240)`（完全亮度）
 
 **变换效果**:
 使用 `handleMouseGrab()` 函数实现鼠标抓取功能。
@@ -700,18 +746,18 @@ double d = anchor1.transformer.getWorldPivot().distanceTo(anchor2.transformer.ge
 
 @tab 实体形状（可抓取+旋转）
 
-**资源位置**: `ryansrenderingkit:test/demo_entity_shape`
+**ID**: `ryansrenderingkit:test/demo_entity_shape`
 
 **图形类型**: 实体形状（Entity Shape）
 
 **配置参数**:
 - **位置**: 动态计算
 - **实体**: 玩家自己（Minecraft.getInstance().player）
-- **光照**: FULL_BLOCK
+- **光照**: `light(240)`（完全亮度）
 
 **变换效果**:
 ```java
-handleMouseGrab(Minecraft.getInstance().player, t.shape, t);
+handleMouseGrab(Minecraft.getInstance().player, t.getShape(), t);
 float time = client.getGameTime();
 // 三轴旋转
 t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
@@ -733,7 +779,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
 这是一个完整的交互式测量工具，由多个形状组成。
 
 **组件1: 锚点1**
-- **资源位置**: `ryansrenderingkit:test/demo_a1`
+- **ID**: `ryansrenderingkit:test/demo_a1`
 - **类型**: 小球体
 - **半径**: 0.1f
 - **分段数**: 16
@@ -741,7 +787,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
 - **功能**: 可抓取移动的起点
 
 **组件2: 锚点2**
-- **资源位置**: `ryansrenderingkit:test/demo_a2`
+- **ID**: `ryansrenderingkit:test/demo_a2`
 - **类型**: 小球体
 - **半径**: 0.1f
 - **分段数**: 16
@@ -749,7 +795,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
 - **功能**: 可抓取移动的终点
 
 **组件3: 连接线**
-- **资源位置**: `ryansrenderingkit:test/demo_l1`
+- **ID**: `ryansrenderingkit:test/demo_l1`
 - **类型**: 线段
 - **线宽**: 2.1f
 - **颜色**: 白色
@@ -759,12 +805,12 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, time * 1.5f);
 ```java
 LineShape shape = (LineShape) transformer.getShape();
 // 实时更新线段两端，跟随锚点位置
-shape.forceSetStart(anchor1.transformer.getShapeWorldPivot(false));
-shape.forceSetEnd(anchor2.transformer.getShapeWorldPivot(false));
+shape.forceSetStart(anchor1.getTransformer().getShapeWorldPivot(false));
+shape.forceSetEnd(anchor2.getTransformer().getShapeWorldPivot(false));
 ```
 
 **组件4: 距离标签**
-- **资源位置**: `ryansrenderingkit:test/demo_t1`
+- **ID**: `ryansrenderingkit:test/demo_t1`
 - **类型**: 文本
 - **功能**: 显示两锚点间的实时距离
 
@@ -790,7 +836,7 @@ public static void handleMouseGrab(Player player, Shape shape, DefaultTransforme
     boolean isLookingAt = shape.isPlayerLookingAt().hit;
     
     // 保存原始颜色
-    if (!wasHolding) shape.putCustomData("color", shape.baseColor);
+    if (!wasHolding) shape.putCustomData("color", shape.getBaseColor());
     
     boolean shouldHold = wasHolding || (isLeftPressed && isLookingAt);
     
@@ -813,17 +859,17 @@ public static void handleMouseGrab(Player player, Shape shape, DefaultTransforme
         
         transformer.setShapeWorldPivot(targetPos);
         transformer.world.position.syncLastToTarget();
-        shape.baseColor = new Color(255, 255, 255, 200);  // 抓取时变白色
+        shape.setBaseColor(new Color(255, 255, 255, 200));  // 抓取时变白色
     } 
     // 释放抓取
     else if (!isLeftPressed && wasHolding) {
         shape.putCustomData("isHolding", false);
         shape.putCustomData("grabDistance", null);
-        shape.baseColor = shape.getCustomData("color", Color.WHITE);
+        shape.setBaseColor(shape.getCustomData("color", Color.WHITE));
     } 
     // 未抓取状态
     else if (!isLeftPressed) {
-        shape.baseColor = shape.getCustomData("color", Color.WHITE);
+        shape.setBaseColor(shape.getCustomData("color", Color.WHITE));
     }
 }
 ```

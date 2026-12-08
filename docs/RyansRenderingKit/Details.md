@@ -1,5 +1,7 @@
 ---
 permalink: /RyansRenderingKit/Details/
+title: Details
+createTime: 2026/12/08 00:22:23
 ---
 # 概念与原理
 
@@ -9,16 +11,35 @@ permalink: /RyansRenderingKit/Details/
 
 ## 核心概念
 - 形状 (Shape)
-> 最基本的单元。此库中所有可渲染的对象都是 Shape 的子类。 一个形状持有自己的顶点数据 (model_vertexes)、索引缓冲区、以及一个控制其在世界中位置，旋转，大小和其它信息的 变换器（transformer）。
+> 最基本的单元。此库中所有可渲染的对象都是 Shape 的子类。一个形状持有自己的模型顶点、索引缓冲区，以及一个控制其在世界中位置、旋转、大小和其它信息的变换器（transformer）。形状只保存数据，通过访问器读写。
 
 - 构建器 (Builder)
-> 流式辅助类，让你能通过可读的、可链式调用的方法来构造形状。 ShapeGenerator 类是入口点，它为你提供任何形状类型的全新构建器。
+> 流式辅助类，通过可读的链式调用构造形状。`ShapeGenerator` 是入口，为每种形状提供构建器，例如 `ShapeGenerator.generateSphere()`。
 
 - 变换器 (Transformer)
-> 图形对象核心之一。每个形状都拥有一个 DefaultTransformer（或其子类，如 BoxTransformer、CylinderTransformer 等）。它们存储图形的位置，旋转，缩放等重要信息。
+> 图形对象核心之一。每个形状都拥有一个 DefaultTransformer（或其子类，如 BoxTransformer、CylinderTransformer 等），存储图形的位置、旋转、缩放与模型参数，并在目标值与当前值之间插值。
 
-- 形状管理器 (ShapeManagers)
-> 全局注册表。它根据形状的几何类型（线段、三角形或“空网格”形状，如使用 Minecraft 自身渲染器的文本和方块）将每个形状路由到正确的内部绘制管道
+- 形状注册表 (ShapeRegistry)
+> 添加与移除形状的唯一入口。`add` 返回 `ShapeHandle`，`addTransient` 添加只绘制一帧的形状。注册表根据形状的 `RenderLayer` 把它交给对应的层。
+
+- 渲染提示 (RenderHint)
+> `DYNAMIC`：每帧重新生成顶点。`STATIC`：构建一次后缓存在显存中，按 64 格区域分组，区域内有形状增删时只重建该区域。
+
+- 渲染层 (RenderLayer)
+> `TRIANGLES`、`LINES`、`OBJECTS`。同层形状共享拓扑、剔除与混合设置，一起绘制；`OBJECTS` 层的形状（文本、方块、物品、实体）通过 Minecraft 自身的渲染器绘制。
+
+- 帧渲染器 (FrameRenderer)
+> 每帧按层绘制：先绘制 `DYNAMIC` 批量形状，再绘制缓存的 `STATIC` 区域，最后绘制 `OBJECTS` 层；之后清理一帧形状。半透明形状按到相机的距离从远到近排序，保证混合正确。
+
+- 渲染时代 (Era)
+> 不同 Minecraft 版本的渲染管线差异很大。本库按版本区间划分为四个时代，每个时代有独立的后端（`Era.BACKEND`）、Mixin 与文本 / 方块 / 物品 / 实体渲染器，上层代码对所有版本完全一致：
+>
+> | 时代 | 版本 |
+> | --- | --- |
+> | `gl` | 1.17 – 1.20.1 |
+> | `meshdata` | 1.20.6 – 1.21.4 |
+> | `pipeline` | 1.21.5 – 1.21.11 |
+> | `submit` | 26.1 及以上 |
 
 ## 问题的本质
 
@@ -46,21 +67,21 @@ Shape 实例负责保存实际的空间坐标、顶点等几何数据，而库�
 ::: file-tree
 
 - Shape.class
-  - id   ResourceLocation类，图形的标识符
-  - transformer  Transformer类，图形的位置等信息
-  - transformFunction  Consumer类，回调函数，传入transformer并每帧执行的特定逻辑
-  - parent  Shape类，可能的父图形
-  - children  Shape类列表，可能的子图形
+  - id   图形的标识符，`getId()`
+  - transformer  Transformer类，图形的位置等信息，`getTransformer()`
+  - transformFunction  每帧执行的回调，传入transformer，`getTransformFunction()` / `setTransformFunction()`
+  - renderHint  DYNAMIC 或 STATIC，`renderHint()`
+  - renderLayer  所在的渲染层，`renderLayer()`
+  - parent  可能的父图形，`getParent()` / `setParent()`
+  - children  子图形列表，`getChildren()` / `addChild()`
      - …
-  - visible  Boolean类，图形逻辑是否被运算
-  - baseColor  Color类，图形的基础颜色
-  - seeThrough  Boolean类，图形是否穿墙可见
-  - modelVertexes  Vec3列表，图形的顶点
-  - indexBuffer  整数列表，顶点的连接顺序
-  - customData  Object对Object表，图形存储的自定义数据
+  - enabled  是否绘制并执行回调，`enabled()` / `enable()` / `disable()`
+  - baseColor  图形的基础颜色，`getBaseColor()` / `setBaseColor()`
+  - seeThrough  是否穿墙可见，`isSeeThrough()`
+  - transient  是否为一帧形状，`isTransient()`
+  - modelVertexes  模型顶点，`getModelVertexes()`
+  - indexBuffer  顶点的连接顺序，`getIndexBuffer()`
+  - customData  自定义数据表，`putCustomData()` / `getCustomData()` / `removeCustomData()`
     - …
 
 :::
-
-
-
