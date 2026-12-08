@@ -120,7 +120,7 @@ float time = client.getGameTime();
 t.setShapeWorldRotationDegrees(time * 2, time * 3, 0);
 ```
 
-`STATIC` 形状：构建缓存时按当时的时间设置一次 X、Y 轴旋转，之后直接复用缓存绘制。
+注意，这是`STATIC` 形状：构建缓存时按当时的时间设置一次 X、Y 轴旋转，之后直接复用缓存绘制。因此这个球平时不该旋转。
 
 @tab 父球体（带动画）
 
