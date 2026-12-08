@@ -59,7 +59,7 @@ protected abstract void generateRawGeometry(boolean lerp);
 
 `lerp` 为 `true` 时，请使用插值后的参数生成顶点（例如 `getRadius(true)`）。这样参数变化时，几何形状会逐帧平滑过渡。
 
-外部读取几何数据请使用 `getModelVertexes()` 与 `getIndexBuffer()`；`getModel(true)` 返回应用全部变换后的世界坐标顶点。
+外部读取纯模型几何数据请使用 `getModelVertexes()` 与 `getIndexBuffer()`。`getModel(true)` 返回的顶点时应用全部变换后的世界坐标。
 
 #### 示例 1：四边形
 
@@ -96,7 +96,7 @@ ShapeRegistry.add(
 
 ### 选择渲染层
 
-每个形状属于一个 `RenderLayer`，同一层的形状被一起绘制：
+每个形状都属于一个 `RenderLayer`，同一层的形状被一合批绘制：
 
 | RenderLayer | 内容 |
 | --- | --- |
@@ -121,11 +121,11 @@ ShapeRegistry.add(
    ShapeRegistry.register(CustomGridShape.class, RenderLayer.LINES);
    ```
 
-3. 根据标记接口推断：实现 `EmptyMesh` 的进入 `OBJECTS`，实现 `DrawableLine` 的进入 `LINES`，其余进入 `TRIANGLES`。
+3. 根据标记接口推断：实现 `EmptyMesh` 的进入 `OBJECTS`，实现 `DrawableLine` 的进入 `LINES`，其余会进入 `TRIANGLES`。
 
 ### 自定义绘制：drawInternal
 
-默认的 `drawInternal` 以 `baseColor` 为颜色，按 `indexBuffer` 的顺序写出顶点。需要逐顶点颜色、线宽等效果时，覆盖它：
+默认的 `drawInternal` 以 `baseColor` 为颜色，按 `indexBuffer` 的顺序写出顶点。需要逐顶点颜色、线宽等效果时，你需要覆盖它：
 
 ```java
 @Override
@@ -146,7 +146,7 @@ protected void drawInternal(VertexBuilder builder) {
 | `putLineSegment(Vec3 start, Vec3 end, float width)` | 写入一条线段，法线与线宽自动处理 |
 | `putLineSegment(start, end, width, Color startColor, Color endColor)` | 写入一条两端颜色渐变的线段 |
 
-顶点位置使用模型坐标，变换矩阵由 `Shape` 在调用 `drawInternal` 前设置好。
+顶点位置使用**模型坐标**，变换矩阵由 `Shape` 在调用 `drawInternal` 前完成设置。
 
 #### 示例 2：网格线
 
@@ -190,4 +190,4 @@ public class CustomGridShape extends Shape implements DrawableLine {
 }
 ```
 
-实现 `DrawableLine` 使它进入 `LINES` 层。`Era.BACKEND.applyLineWidth` 让线宽在所有支持的版本上一致生效，内置线条图形也是这样做的。
+实现 `DrawableLine` 使它进入 `LINES` 层，`Era.BACKEND.applyLineWidth` 是模组提供的快捷方法，可以让线宽在所有支持的版本上一致生效。
