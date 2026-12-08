@@ -37,7 +37,7 @@ import RepoCard from 'vuepress-theme-plume/features/RepoCard.vue'
 
 Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提供了一套==声明式的、面向对象的图形管理方式。==
 
-这将复杂的三维图形渲染过程抽象成简单直观的对象操作，让开发者能够无需关心图形行为之外的其它细节。
+通过将复杂的三维图形渲染过程抽象成简单直观的对象操作，开发者能够无需关心**图形行为**之外的其它渲染技术细节，大大提高工作效率。
 
 该库可以在 ==1.17 到 26.3== 版本的所有 Minecraft 中运行。 
 
@@ -55,7 +55,7 @@ Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提�
 
 - 操纵
 
-  在外部，或图形的 transformer 回调函数内自由地修改图形的信息，定义它的行为。
+  在外部，或图形的 `transformer` 回调函数内自由地修改图形的信息，定义它的行为。
 
 - 释放
 
