@@ -23,9 +23,8 @@ repositories {
 
 ### ✦ 添加依赖
 
-::: warning
-不建议把本库直接打进你的模组 JAR 中。
-这可能导致在生产环境出现多个本库的重复副本，并点一杯酒吧里的炒饭。
+::: info
+如果有必要，可以把本库直接打进你的模组 JAR 中。在 Fabric Loader，如果多个模组同时打包同一个子模组，一般会自动进行去重，只加载其中一个版本（通常是最新的兼容版本），而不会重复加载多个副本导致冲突。
 :::
 
 ```gradle
@@ -56,7 +55,7 @@ ShapeHandle handle = ShapeRegistry.add(
 );
 ```
 
-`add` 返回一个 `ShapeHandle`。它持有形状的 ID 与实例，之后可以用它移除形状：
+`add` 返回一个 `ShapeHandle`。它持有形状的 ID 与性状自己（实例），之后也可以用它移除形状：
 
 ```java
 handle.id();      // 形状的 ID
@@ -66,7 +65,7 @@ handle.remove();  // 移除形状及其子形状
 
 :::info
 每个形状都由一个 ID 标识（格式如 `modid:path/to/shape`）。用已存在的 ID 再次 `add`，会替换掉原来的形状。
-`Compat.id(namespace, path)` 在所有支持的版本上都能创建这个 ID，无需关心当前版本使用的是 `ResourceLocation` 还是 `Identifier`。
+`Compat.id(namespace, path)` 便利工具在所有支持的版本上都能创建这个 ID，无需关心当前版本使用的是 `ResourceLocation` 还是 `Identifier`（1.21.11上下）。
 :::
 
 ID 是可选的。不关心 ID 时，可以使用：
