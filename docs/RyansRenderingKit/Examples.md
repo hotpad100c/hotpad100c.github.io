@@ -91,7 +91,7 @@ t.setShapeWorldRotationDegrees(time * 4, 0, 0);
 t.setShapeWorldPivot(new Vec3(t.getWorldPivot().x(), 0, offset * 1));
 ```
 
-组合本地旋转与世界旋转，并偏移世界锚点。作为 `STATIC` 形状，回调在构建缓存时执行，形状以当时的姿态被缓存下来，之后不再产生逐帧开销。
+组合本地旋转与世界旋转，并偏移世界锚点。作为 `STATIC` 形状，回调在构建缓存时执行，形状以当时的姿态被缓存下来，之后不该再改变。
 
 :::
 
@@ -120,8 +120,7 @@ float time = client.getGameTime();
 t.setShapeWorldRotationDegrees(time * 2, time * 3, 0);
 ```
 
-注意，这是`STATIC` 形状：构建缓存时按当时的时间设置一次 X、Y 轴旋转，之后直接复用缓存绘制。因此这个球平时不该旋转。
-
+注意，这是`STATIC` 形状，表现同上一图形。
 @tab 父球体（带动画）
 
 **ID**: `ryansrenderingkit:test/demo_sphere_2`
@@ -131,7 +130,7 @@ t.setShapeWorldRotationDegrees(time * 2, time * 3, 0);
 **配置参数**:
 - **位置**: Vec3(动态X, 0, 20)
 - **半径**: 2.0f
-- **分段数**: 6（低多边形）
+- **分段数**: 6
 - **颜色**: 随机颜色
 - **透视**: 否
 - **RenderHint**: DYNAMIC
@@ -159,7 +158,7 @@ t.setShapeWorldPivot(new Vec3(worldPivot.x, 0 + yOffset, worldPivot.z));
 **配置参数**:
 - **相对位置**: Vec3(15, 0, 0)
 - **半径**: 1.0f
-- **分段数**: 3（极低多边形）
+- **分段数**: 3
 - **颜色**: 随机颜色
 - **透视**: 否
 - **RenderHint**: DYNAMIC
