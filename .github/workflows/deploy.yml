@@ -33,5 +33,6 @@ jobs:
         with:
           target_branch: pages
           build_dir: docs/.vuepress/dist
+          jekyll: false
         env:
           GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
