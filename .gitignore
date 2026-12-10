@@ -4,3 +4,5 @@ docs/.vuepress/.cache/
 docs/.vuepress/dist/
 filesystem/
 docs/.vuepress/mirror-dist/
+
+tools/plume-editor/node_modules/

@@ -190,6 +190,14 @@ export const navData = [
         detail: '导入资源包后放置方块、调整方块状态，可以导入原理图、截图和生成分享链接。资源包只在本地处理，不会上传。',
         url: '/tools/redstone-modeler/',
         cover: '/projects/redstone-modeler.webp'
+      },
+      {
+        id: 'PlumeEditor',
+        title: 'Plume 编辑器',
+        description: '写这个博客用的 Markdown 编辑器，手机上也能用',
+        detail: '支持插入 plume 的提示块、标签页、文件树、时间线等语法并近似预览；内容自动保存在本机，填入 GitHub Token 后可以直接读写 docs/posts 里的文章。',
+        url: '/editor/',
+        cover: '/projects/plume-editor.webp'
       }
     ]
   }

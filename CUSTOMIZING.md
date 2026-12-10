@@ -23,6 +23,8 @@
 | `scripts/mirror.mjs` | 抓取镜像站点的脚本，`pnpm docs:build` 会先运行它 |
 | `.github/workflows/refresh-mirrors.yml` | 每天让 Cloudflare 重新构建一次，跟上镜像原站的更新（需要设置，见「镜像站点」） |
 | `docs/tools/` | 镜像工具的页面（mcdelta 检索、Redstone Modeler） |
+| `tools/plume-editor/` | Plume 编辑器的源码（见「Plume 编辑器」） |
+| `docs/.vuepress/public/editor/` | Plume 编辑器的构建产物，部署后地址是 `/editor/`（别手改，改源码后重新构建） |
 | `docs/.vuepress/public/about/` | 「关于」页用到的图片 |
 | `docs/.vuepress/styles/index.css` | 全站配色（浅色 / 深色两套） |
 | `docs/.vuepress/styles/slant.css` | 全站形状规则：无圆角、发丝线、平行四边形、标题字体 |
@@ -402,6 +404,24 @@ frontmatter 里必须写 `pageLayout: page`，页面才会铺满宽度（没有�
   不写 `image-size` 时，前景图贴着窗口底部居中，高度为窗口的 92%。
 - **链接不能嵌套**：给 `SlantCell` 写了 `href` 后，它的正文里就不要再放链接。
 - **方向规则**：与首页相同，方正行上下两侧的斜切行方向相反。`SlantHero` 的窗口算作 `/`，所以它下面如果是 `square`，再下面的斜切行要用 `rev`。「关于」页的顺序是：首屏窗口（/）→ square → rev → square → slant → square。
+
+## Plume 编辑器
+
+写文章用的 Markdown 编辑器，手机（尤其 iOS）优先，地址 `/editor/`（也可以在 `/tools/plume-editor/` 里内嵌使用；手机上建议整页打开）。
+
+- **编辑**：源码编辑 + 工具栏，一键插入提示块、标签页、文件树、时间线、代码块、组件。手机上是「编辑 / 预览」切换，桌面是左右并排。
+- **预览是近似的**：由 markdown-it 模拟 plume 语法，自定义 Vue 组件（`<VoxelShape>` 之类）只显示成标签，不执行。真实效果以部署后的页面为准。
+- **自动保存**：改动自动存在本机浏览器里，刷新、重开都会恢复。导入文件、打开仓库文章、新建时，被替换的内容会先备份，可在菜单里「恢复被替换的内容」。
+- **GitHub 同步（可选）**：菜单里填入细粒度 Token，就能列出、打开并提交 `docs/posts/` 里的文章。Token 在 GitHub → Settings → Developer settings → Fine-grained tokens 生成：只选这个仓库，权限只给 Contents 的 Read and write，有效期设短一点。Token 只存在页面的 sessionStorage 里，关闭标签页就清除，不要写进代码或发给别人。提交到 `main` 会触发博客部署。
+- **样式**：配色、字体、方正与平行四边形都取自 `styles/index.css` 和 `styles/slant.css`，修改在 `tools/plume-editor/src/style.css`（变量名和博客的 `--vp-c-*` 一一对应）。深浅色跟随博客：内嵌时实时跟随博客页面，单独打开时读博客保存的设置（没有则跟随系统）；地址加 `?theme=light` 或 `?theme=dark` 可以强制指定。
+
+改了源码之后重新构建（产物输出到 `docs/.vuepress/public/editor/`，需要连同源码一起提交，因为部署时不会构建它）：
+
+```bash
+pnpm editor:build
+```
+
+开发时可以进入 `tools/plume-editor/` 运行 `npm install` 和 `npm run dev`。
 
 ## 镜像站点
 
