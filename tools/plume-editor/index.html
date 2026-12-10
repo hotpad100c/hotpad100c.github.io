@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#100d18" />
+  <title>Plume Markdown 编辑器（原型）</title>
+  <meta name="claude:search" content="移动端友好的 Markdown 编辑器原型，专门为 VuePress plume 主题写作设计：源码编辑、工具栏插入 plume 语法（提示块、标签页、文件树、时间线）、近似预览、导入导出 .md 文件，可选直接读写 GitHub 仓库文件。适合在 iPhone 或 Android 浏览器里写博客。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Serif+SC:wght@400;700;900&display=swap" />
+  <script>
+    // 深浅色规则与博客的镜像桥接脚本（docs/.vuepress/mirrors/_bridge.js）一致：
+    // ?theme=light|dark 优先；嵌在博客里时实时跟随博客；单独打开时读博客保存的设置（没有则跟随系统）。
+    (function () {
+      var root = document.documentElement
+      var forced = new URLSearchParams(location.search).get('theme')
+      var parentDoc = null
+      try { if (window.parent !== window && window.parent.document) parentDoc = window.parent.document } catch (e) {}
+      function wanted() {
+        if (forced === 'light' || forced === 'dark') return forced
+        if (parentDoc) return parentDoc.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+        var v = 'auto'
+        try { v = localStorage.getItem('vuepress-theme-appearance') || 'auto' } catch (e) {}
+        if (v === 'dark' || v === 'light') return v
+        return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+      function apply() {
+        var t = wanted()
+        root.dataset.theme = t
+        var m = document.querySelector('meta[name="theme-color"]')
+        if (m) m.content = t === 'light' ? '#e8e0f8' : '#100d18'
+      }
+      apply()
+      if (parentDoc) new MutationObserver(apply).observe(parentDoc.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+      else matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply)
+    })()
+  </script>
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="topbar">
+    <div class="grow">
+      <strong>Plume 编辑器</strong>
+      <span id="save-status" class="save-status"></span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tab-edit" class="seg active" role="tab">编辑</button>
+      <button id="tab-preview" class="seg" role="tab">预览</button>
+    </div>
+    <button id="menu-btn" class="icon-btn" aria-label="文件">☰</button>
+  </header>
+
+  <aside id="drawer" class="drawer hidden">
+    <section>
+      <h3>本地文件</h3>
+      <label class="btn">导入 .md<input id="import-file" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden /></label>
+      <button id="export-btn" class="btn">导出 / 复制全文</button>
+      <button id="new-btn" class="btn">新建空白文章</button>
+      <button id="backup-btn" class="btn">恢复被替换的内容</button>
+      <p class="hint">编辑内容会自动保存在本机浏览器里，刷新或重新打开页面都会恢复。导入、打开仓库文章或新建时，原内容会先备份。</p>
+    </section>
+    <section id="gh-section">
+      <h3>GitHub 仓库（可选）</h3>
+      <p id="gh-blocked" class="hint hidden">当前页面无法直接访问 GitHub（例如在 claude.ai 预览页内）。把本编辑器部署到你自己的域名（如博客的 /editor/）后，这里才能读写仓库。</p>
+      <label>仓库 <input id="gh-repo" value="hotpad100c/hotpad100c.github.io" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+      <label>分支 <input id="gh-branch" value="main" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+      <label>Token（细粒度，仅 Contents 读写）<input id="gh-token" type="password" autocomplete="off" autocapitalize="off" /></label>
+      <p class="hint">Token 只保存在本页的 sessionStorage 中，关闭标签页即清除。分支若是 main，保存会触发博客部署。</p>
+      <button id="gh-list-btn" class="btn">列出 docs/posts</button>
+      <select id="gh-files"><option value="">— 选择文章 —</option></select>
+      <button id="gh-open-btn" class="btn">打开</button>
+      <button id="gh-save-btn" class="btn primary">提交保存</button>
+      <p id="gh-status" class="hint"></p>
+    </section>
+    <section>
+      <label>已部署站点地址（用于真实预览）<input id="site-url" placeholder="https://你的域名/" autocapitalize="off" /></label>
+      <a id="site-link" class="btn" target="_blank" rel="noopener" hidden>打开真实页面</a>
+    </section>
+    <a class="btn" href="/" target="_top">返回博客</a>
+    <button id="drawer-close" class="btn">关闭</button>
+  </aside>
+
+  <div id="export-panel" class="export-panel hidden">
+    <div class="export-card">
+      <h3>导出 Markdown</h3>
+      <p class="hint">iOS 上直接复制全文，然后粘贴到备忘录或文件 App 里保存为 .md 文件。</p>
+      <textarea id="export-text" readonly></textarea>
+      <div class="row">
+        <button id="copy-btn" class="btn primary">复制全文</button>
+        <button id="export-close" class="btn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="pane-edit" class="pane active">
+      <div class="toolbar" id="toolbar"></div>
+      <div id="editor"></div>
+    </section>
+    <section id="pane-preview" class="pane">
+      <div class="notice">近似预览：由 markdown-it 模拟 plume 语法，自定义 Vue 组件以标签显示。真实效果以部署后的页面为准。</div>
+      <article id="preview" class="plume-content"></article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
