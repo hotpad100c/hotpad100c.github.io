@@ -100,6 +100,33 @@ md.renderer.rules.paragraph_close = (tokens, idx, opts, env, self) => {
   return defaultParagraphClose(tokens, idx, opts, env, self)
 }
 
+
+// ---------- 代码块标注（Shiki notation）：// [!code ++] / -- / focus / highlight / error / warning ----------
+const NOTE = /\s*(?:\/\/|#|--|;|\/\*|<!--)\s*\[!code\s+([\w+-]+)(?::(\d+))?\]\s*(?:\*\/|-->)?\s*$/
+const NOTE_CLASS = { '++': 'diff add', '--': 'diff remove', focus: 'focus', highlight: 'highlighted', hl: 'highlighted', error: 'highlighted error', warning: 'highlighted warning' }
+const defaultFence = md.renderer.rules.fence
+md.renderer.rules.fence = (tokens, idx, opts, env, self) => {
+  const tok = tokens[idx]
+  const lines = tok.content.replace(/\n$/, '').split('\n')
+  const classes = lines.map(() => [])
+  let any = false
+  lines.forEach((line, i) => {
+    const m = NOTE.exec(line)
+    if (!m || !NOTE_CLASS[m[1]]) return
+    any = true
+    lines[i] = line.slice(0, m.index)
+    const n = m[2] ? Math.max(1, +m[2]) : 1
+    for (let k = i; k < Math.min(lines.length, i + n); k++) classes[k].push(NOTE_CLASS[m[1]])
+  })
+  if (!any) return defaultFence(tokens, idx, opts, env, self)
+  const anyFocus = classes.some((c) => c.includes('focus'))
+  const body = lines
+    .map((l, i) => `<span class="line ${classes[i].join(' ')}">${esc(l)}</span>`)
+    .join('\n')
+  const lang = tok.info.trim().split(/\s+/)[0]
+  return `<pre class="${anyFocus ? 'has-focused ' : ''}has-notes"${lang ? ` data-lang="${esc(lang)}"` : ''}><code>${body}\n</code></pre>\n`
+}
+
 // ---------- GitHub 提示：> [!NOTE] ----------
 const ALERTS = ['note', 'tip', 'important', 'warning', 'caution']
 md.core.ruler.after('block', 'plume-github-alert', (state) => {

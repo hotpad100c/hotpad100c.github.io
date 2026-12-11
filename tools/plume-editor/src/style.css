@@ -252,3 +252,13 @@ button:disabled, input:disabled, select:disabled { opacity: .45; }
   body[data-view='preview'] .plume-content { max-width: 960px; font-size: 18px; }
   body[data-view='edit'] .toolbar { padding-left: max(12px, 3vw); }
 }
+
+/* 代码块标注 */
+.plume-content pre.has-notes .line { display: inline-block; min-width: 100%; box-sizing: border-box; }
+.plume-content pre.has-notes .line.highlighted { background: var(--brand-soft); box-shadow: inset 2px 0 var(--brand-1); }
+.plume-content pre.has-notes .line.highlighted.error { background: var(--danger-bg); box-shadow: inset 2px 0 var(--danger); }
+.plume-content pre.has-notes .line.highlighted.warning { background: var(--warn-bg); box-shadow: inset 2px 0 var(--warn); }
+.plume-content pre.has-notes .line.diff.add { background: var(--tip-bg); box-shadow: inset 2px 0 var(--tip); }
+.plume-content pre.has-notes .line.diff.remove { background: var(--danger-bg); box-shadow: inset 2px 0 var(--danger); opacity: .8; }
+.plume-content pre.has-focused .line:not(.focus) { filter: blur(.08rem); opacity: .55; transition: .2s; }
+.plume-content pre.has-focused:hover .line { filter: none; opacity: 1; }
