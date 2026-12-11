@@ -1,9 +1,10 @@
-import { EditorState } from '@codemirror/state'
+import { EditorState, EditorSelection } from '@codemirror/state'
 import { EditorView, keymap, lineNumbers, highlightActiveLine } from '@codemirror/view'
-import { defaultKeymap, history, historyKeymap, indentWithTab, undo } from '@codemirror/commands'
-import { markdown } from '@codemirror/lang-markdown'
-import { syntaxHighlighting, HighlightStyle } from '@codemirror/language'
-import { tags as t } from '@lezer/highlight'
+import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo } from '@codemirror/commands'
+import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
+import { syntaxHighlighting } from '@codemirror/language'
+import { blogHighlight, plumeDecorations } from './live.js'
+import { SYNTAX, COMPONENTS, CARET } from './syntax.js'
 import { renderMarkdown } from './render.js'
 import * as gh from './github.js'
 import './style.css'
@@ -13,24 +14,15 @@ const AUTOSAVE_KEY = 'plume-editor-autosave-v1' // { doc, savedAt, gh }
 const BACKUP_KEY = 'plume-editor-backup-v1'     // 被导入/打开/新建替换掉的内容
 const TOKEN_KEY = 'plume-editor-token'
 const SITE_KEY = 'plume-site-url'
-const DEFAULT_DOC = `---\ntitle: 新文章\ndate: ${new Date().toISOString().slice(0, 10)}\n---\n\n# 标题\n\n::: tip 提示\n这是一个 plume 提示块。\n:::\n`
+// 本地日期（不是 UTC）：博客文章的 date 写成 2026-12-11 这样
+const todayStr = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+const frontmatterTemplate = (title = '新文章') => `---\ntitle: ${title}\ndate: ${todayStr()}\npermalink: /posts/NewPost/\ntags: []\n---\n\n`
+const DEFAULT_DOC = `${frontmatterTemplate()}# 标题\n\n::: tip 提示\n这是一个 plume 提示块。\n:::\n`
 
 let currentGh = null // { path, sha, repo, branch }
-
-// 编辑器的语法高亮：用博客的配色变量，深浅色自动跟随
-const blogHighlight = HighlightStyle.define([
-  { tag: t.heading, color: 'var(--brand-1)', fontWeight: '700' },
-  { tag: t.strong, fontWeight: '700', color: 'var(--text-1)' },
-  { tag: t.emphasis, fontStyle: 'italic' },
-  { tag: [t.link, t.url], color: 'var(--brand-2)' },
-  { tag: t.monospace, color: 'var(--brand-2)' },
-  { tag: t.quote, color: 'var(--text-2)' },
-  { tag: [t.processingInstruction, t.contentSeparator, t.meta], color: 'var(--text-3)' },
-  { tag: t.list, color: 'var(--brand-3)' },
-  { tag: [t.keyword, t.tagName], color: 'var(--brand-1)' },
-  { tag: [t.string, t.attributeValue], color: 'var(--tip)' },
-  { tag: t.comment, color: 'var(--text-3)', fontStyle: 'italic' },
-])
 
 // ---------- 本机存储（iOS 无痕模式或存储不足时可能抛错，全部兜底） ----------
 const store = {
@@ -55,37 +47,151 @@ const setSaveStatus = (msg, warn = false) => {
   el.classList.toggle('warn', warn)
 }
 
-const SNIPPETS = [
-  ['提示', '\n::: tip 标题\n内容\n:::\n'],
-  ['警告', '\n::: warning 标题\n内容\n:::\n'],
-  ['标签页', '\n::: tabs#id\n\n@tab:active 第一个\n\n内容\n\n@tab 第二个\n\n内容\n\n:::\n'],
-  ['文件树', '\n::: file-tree\n```\n- docs/\n  - posts/\n```\n:::\n'],
-  ['时间线', '\n::: timeline\n- 2026-01 事件\n:::\n'],
-  ['代码块', '\n```js\n\n```\n'],
-  ['粗体', '**文字**'],
-  ['链接', '[文字](https://)'],
-  ['图片', '![说明](/images/xxx.png)'],
-  ['组件', '\n<VoxelShape />\n'],
-]
-
-function insert(text) {
-  const { from, to } = view.state.selection.main
-  view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length }, scrollIntoView: true })
-  view.focus()
+// ---------- 编辑操作 ----------
+// 给选中的文字加上 / 去掉一对标记（Discord 那样：选中文字按 Ctrl/⌘+B 就变粗体，再按一次取消）
+function toggleWrap(v, mark) {
+  const { state } = v
+  const len = mark.length
+  v.dispatch(state.changeByRange((range) => {
+    const text = state.sliceDoc(range.from, range.to)
+    const before = state.sliceDoc(Math.max(0, range.from - len), range.from)
+    const after = state.sliceDoc(range.to, range.to + len)
+    // `*` 和 `**` 容易混：选中的字外面是 ** 时，不能把它当成一对 *
+    const partOfDouble = mark === '*' && (state.sliceDoc(Math.max(0, range.from - len - 1), range.from - len) === '*' || state.sliceDoc(range.to + len, range.to + len + 1) === '*')
+    if (before === mark && after === mark && !partOfDouble) {
+      return { changes: [{ from: range.from - len, to: range.from }, { from: range.to, to: range.to + len }], range: EditorSelection.range(range.from - len, range.to - len) }
+    }
+    if (!partOfDouble && text.length >= 2 * len && text.startsWith(mark) && text.endsWith(mark)) {
+      return { changes: { from: range.from, to: range.to, insert: text.slice(len, -len) }, range: EditorSelection.range(range.from, range.to - 2 * len) }
+    }
+    if (range.empty) {
+      return { changes: { from: range.from, insert: mark + mark }, range: EditorSelection.cursor(range.from + len) }
+    }
+    return { changes: [{ from: range.from, insert: mark }, { from: range.to, insert: mark }], range: EditorSelection.range(range.from + len, range.to + len) }
+  }))
+  v.focus()
 }
 
+// 插入模板。「‸」是光标位置；选中了文字时，选中的文字放到「‸」处。block 的模板前后自动另起一行。
+function insertTemplate(v, text, block = false) {
+  const sel = v.state.selection.main
+  const selected = v.state.sliceDoc(sel.from, sel.to)
+  let body = text
+  const ci = body.indexOf(CARET)
+  let caret = body.length
+  if (ci >= 0) {
+    body = selected ? body.replace(CARET, selected) : body.replace(CARET, '')
+    caret = ci + (selected ? selected.length : 0)
+  }
+  let prefix = ''
+  let suffix = ''
+  if (block) {
+    const line = v.state.doc.lineAt(sel.from)
+    if (v.state.sliceDoc(line.from, sel.from).trim() !== '') prefix = '\n'
+    if (v.state.sliceDoc(sel.to, v.state.doc.lineAt(sel.to).to).trim() !== '') suffix = '\n'
+  }
+  v.dispatch({
+    changes: { from: sel.from, to: sel.to, insert: prefix + body + suffix },
+    selection: { anchor: sel.from + prefix.length + caret },
+    scrollIntoView: true,
+  })
+  v.focus()
+}
+
+// 文章头：没有 frontmatter 就在最上面插入模板（含今天日期）；已经有，就把 date 改成今天
+function frontmatterAction() {
+  const doc = view.state.doc.toString()
+  const today = todayStr()
+  const fm = /^---\n([\s\S]*?)\n---(\n|$)/.exec(doc)
+  if (fm) {
+    const body = fm[1]
+    const has = /^date:.*$/m.test(body)
+    const next = has ? body.replace(/^date:.*$/m, `date: ${today}`) : `${body}\ndate: ${today}`
+    view.dispatch({ changes: { from: 4, to: 4 + body.length, insert: next } })
+    toast(`已把 date 设为 ${today}`)
+    return
+  }
+  const h1 = /^#\s+(.+)$/m.exec(doc)
+  const title = h1 ? h1[1].trim() : '新文章'
+  const tpl = frontmatterTemplate(title)
+  const at = tpl.indexOf('NewPost')
+  const titleAt = tpl.indexOf(title)
+  // 有 H1 时选中 permalink 里的 NewPost（标题已经有了），否则选中标题
+  const selFrom = h1 ? at : titleAt
+  const selTo = h1 ? at + 'NewPost'.length : titleAt + title.length
+  view.dispatch({ changes: { from: 0, insert: tpl }, selection: EditorSelection.range(selFrom, selTo), scrollIntoView: true })
+  view.focus()
+  toast(`已插入文章头（date: ${today}）`)
+}
+
+const CONFIG_HINT = 'docs/.vuepress/config.ts 的 markdown 选项'
+function runSyntaxItem(item) {
+  if (item.action === 'frontmatter') return frontmatterAction()
+  if (item.action === 'today') { insertTemplate(view, todayStr()); return toast(`已插入 ${todayStr()}`) }
+  insertTemplate(view, item.text, !!item.block)
+  if (item.needs) toast(`这个语法在本博客还没开启：需要在 ${CONFIG_HINT} 里加上 ${item.needs}: true`)
+}
+
+// ---------- 工具栏 ----------
+const GROUPS = [...SYNTAX, COMPONENTS]
 function buildToolbar() {
   const bar = $('toolbar')
-  const add = (label, onClick) => {
+  const noFocusSteal = (el) => el.addEventListener('pointerdown', (e) => e.preventDefault()) // 点击不抢焦点，键盘不收起
+  const add = (label, onClick, title) => {
     const b = document.createElement('button')
     b.className = 'chip'
     b.textContent = label
-    b.addEventListener('pointerdown', (e) => e.preventDefault()) // 点击不抢焦点，键盘不收起
+    if (title) b.title = title
+    noFocusSteal(b)
     b.addEventListener('click', onClick)
     bar.appendChild(b)
+    return b
   }
-  for (const [label, text] of SNIPPETS) add(label, () => insert(text))
+
+  // 「语法」下拉栏：列出 plume 提供的全部扩展。<select> 要拿到焦点才能弹出选项，所以不拦截 pointerdown
+  const select = document.createElement('select')
+  select.className = 'chip chip-select'
+  select.setAttribute('aria-label', '插入 plume 语法')
+  select.innerHTML = '<option value="" selected>语法 ▾</option>'
+  GROUPS.forEach((g, gi) => {
+    const og = document.createElement('optgroup')
+    og.label = g.group
+    g.items.forEach((item, ii) => {
+      const o = document.createElement('option')
+      o.value = `${gi}:${ii}`
+      o.textContent = item.name + (item.needs ? '（需开启）' : '')
+      og.appendChild(o)
+    })
+    select.appendChild(og)
+  })
+  select.addEventListener('change', () => {
+    const [gi, ii] = select.value.split(':').map(Number)
+    select.value = ''
+    if (Number.isNaN(gi)) return
+    runSyntaxItem(GROUPS[gi].items[ii])
+  })
+  bar.appendChild(select)
+
+  add('文章头', frontmatterAction, '插入博客文章的 frontmatter 模板（含今天日期）；已有则把 date 改成今天')
+  add('粗体', () => toggleWrap(view, '**'), '粗体 Ctrl/⌘+B')
+  add('斜体', () => toggleWrap(view, '*'), '斜体 Ctrl/⌘+I')
+  add('删除线', () => toggleWrap(view, '~~'))
+  add('高亮', () => toggleWrap(view, '=='))
+  add('行内码', () => toggleWrap(view, '`'))
+  add('标题', () => {
+    const line = view.state.doc.lineAt(view.state.selection.main.head)
+    const m = /^(#{1,5}) /.exec(line.text)
+    if (m) view.dispatch({ changes: { from: line.from, to: line.from + m[0].length, insert: m[1] + '# ' } })
+    else view.dispatch({ changes: { from: line.from, insert: '## ' } })
+    view.focus()
+  }, '给当前行加 ##；再点一次升一级标题')
+  add('链接', () => insertTemplate(view, '[‸文字](https://)'))
+  add('图片', () => insertTemplate(view, '![‸说明](/images/xxx.png)'))
+  add('提示', () => insertTemplate(view, '::: tip 标题\n‸内容\n:::', true))
+  add('标签页', () => insertTemplate(view, SYNTAX[2].items[0].text, true))
+  add('代码块', () => insertTemplate(view, '```‸\n\n```', true))
   add('撤销', () => undo(view))
+  add('重做', () => redo(view))
 }
 
 // ---------- 自动保存 ----------
@@ -123,9 +229,17 @@ const view = new EditorView({
       lineNumbers(),
       highlightActiveLine(),
       history(),
-      keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
-      markdown(),
+      keymap.of([
+        { key: 'Mod-b', run: (v) => (toggleWrap(v, '**'), true) },
+        { key: 'Mod-i', run: (v) => (toggleWrap(v, '*'), true) },
+        { key: 'Mod-Shift-x', run: (v) => (toggleWrap(v, '~~'), true) },
+        { key: 'Mod-Shift-h', run: (v) => (toggleWrap(v, '=='), true) },
+        { key: 'Mod-e', run: (v) => (toggleWrap(v, '`'), true) },
+        ...defaultKeymap, ...historyKeymap, indentWithTab,
+      ]),
+      markdown({ base: markdownLanguage }), // GFM：删除线、表格、任务列表
       syntaxHighlighting(blogHighlight),
+      plumeDecorations,
       EditorView.lineWrapping,
       EditorView.contentAttributes.of({ autocapitalize: 'sentences', autocorrect: 'on', spellcheck: 'false' }),
       EditorView.updateListener.of((u) => {
@@ -144,17 +258,24 @@ function renderPreview() {
   $('preview').innerHTML = renderMarkdown(view.state.doc.toString())
 }
 
-// ---------- 编辑 / 预览切换 ----------
-function showPane(name) {
-  const edit = name === 'edit'
-  $('pane-edit').classList.toggle('active', edit)
-  $('pane-preview').classList.toggle('active', !edit)
-  $('tab-edit').classList.toggle('active', edit)
-  $('tab-preview').classList.toggle('active', !edit)
-  if (!edit) renderPreview()
+// ---------- 视图：编辑 / 分栏 / 预览 ----------
+// 手机：编辑、预览二选一。桌面：编辑（隐藏预览）、分栏、预览（放大预览，隐藏编辑区）。
+const VIEW_KEY = 'plume-editor-view'
+const wide = window.matchMedia('(min-width: 900px)')
+let viewMode = store.raw(VIEW_KEY) || (wide.matches ? 'split' : 'edit')
+function setViewMode(mode, remember = true) {
+  if (!['edit', 'split', 'preview'].includes(mode)) mode = 'edit'
+  if (!wide.matches && mode === 'split') mode = 'edit' // 手机没有分栏
+  viewMode = mode
+  document.body.dataset.view = mode
+  for (const m of ['edit', 'split', 'preview']) $(`view-${m}`).classList.toggle('active', m === mode)
+  $('pane-edit').classList.toggle('active', mode !== 'preview')
+  $('pane-preview').classList.toggle('active', mode === 'preview')
+  if (mode !== 'edit') renderPreview()
+  if (remember) store.setRaw(VIEW_KEY, mode)
 }
-$('tab-edit').onclick = () => showPane('edit')
-$('tab-preview').onclick = () => showPane('preview')
+for (const m of ['edit', 'split', 'preview']) $(`view-${m}`).onclick = () => setViewMode(m)
+wide.addEventListener('change', () => setViewMode(viewMode, false))
 
 // ---------- 抽屉与导入导出 ----------
 const drawer = $('drawer')
@@ -309,6 +430,7 @@ detectGithub()
 buildToolbar()
 restoreAutosave()
 view.dispatch({ selection: { anchor: view.state.doc.length } })
+setViewMode(viewMode, false)
 renderPreview()
 
 // iOS：键盘弹出时，让底部工具栏贴在可视视口（键盘上方）

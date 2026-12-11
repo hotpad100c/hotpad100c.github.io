@@ -409,7 +409,10 @@ frontmatter 里必须写 `pageLayout: page`，页面才会铺满宽度（没有�
 
 写文章用的 Markdown 编辑器，手机（尤其 iOS）优先，地址 `/editor/`（也可以在 `/tools/plume-editor/` 里内嵌使用；手机上建议整页打开）。
 
-- **编辑**：源码编辑 + 工具栏，一键插入提示块、标签页、文件树、时间线、代码块、组件。手机上是「编辑 / 预览」切换，桌面是左右并排。
+- **视图**：顶栏的「编辑 / 分栏 / 预览」切换：桌面可以隐藏预览（编辑），或隐藏编辑区把预览放大（预览）；手机上是「编辑 / 预览」二选一。选择会记住。
+- **实时样式**（像 Discord）：`**文字**` 在编辑器里直接显示成粗体，斜体、删除线、行内码、标题同理，标记符号保留但调暗；plume 的 `:::` 容器、`@tab`、`==高亮==`、`!!隐秘文本!!`、frontmatter 也有各自的底色。选中文字后 Ctrl/⌘+B（粗体）、Ctrl/⌘+I（斜体）、Ctrl/⌘+Shift+X（删除线）、Ctrl/⌘+Shift+H（高亮）、Ctrl/⌘+E（行内码），再按一次取消。
+- **「语法」下拉栏**：工具栏第一个，按分组列出 plume 提供的全部扩展（提示块、折叠、标签页、代码分组、步骤、时间线、文件树、卡片、字段、嵌入等），点一项就把模板插到光标处。标着「（需开启）」的在本博客当前配置下还没启用，插入后会提示需要在 `docs/.vuepress/config.ts` 的 `markdown` 里打开哪一项。这份清单在 `tools/plume-editor/src/syntax.js`，来源是 `vuepress-plugin-md-power` 的源码；升级 plume 或改了 `markdown` 选项后，对照那里更新 `needs` 即可。
+- **文章头**：工具栏的「文章头」按钮在最上面插入 `title / date / permalink / tags` 模板，`date` 是今天（本地日期）；文章里已经有 frontmatter 时，只把 `date` 改成今天。
 - **预览是近似的**：由 markdown-it 模拟 plume 语法，自定义 Vue 组件（`<VoxelShape>` 之类）只显示成标签，不执行。真实效果以部署后的页面为准。
 - **自动保存**：改动自动存在本机浏览器里，刷新、重开都会恢复。导入文件、打开仓库文章、新建时，被替换的内容会先备份，可在菜单里「恢复被替换的内容」。
 - **GitHub 同步（可选）**：菜单里填入细粒度 Token，就能列出、打开并提交 `docs/posts/` 里的文章。Token 在 GitHub → Settings → Developer settings → Fine-grained tokens 生成：只选这个仓库，权限只给 Contents 的 Read and write，有效期设短一点。Token 只存在页面的 sessionStorage 里，关闭标签页就清除，不要写进代码或发给别人。提交到 `main` 会触发博客部署。
