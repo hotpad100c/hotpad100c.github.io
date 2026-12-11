@@ -6,6 +6,8 @@ import sup from 'markdown-it-sup'
 import footnote from 'markdown-it-footnote'
 import taskLists from 'markdown-it-task-lists'
 import DOMPurify from 'dompurify'
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
 
 // 预览：用 markdown-it 近似 plume（md-power）的渲染。结构和交互尽量对齐（时间线、折叠面板、步骤、文件树、
 // 标签页、npm-to、卡片、字段、聊天等都会真正渲染），但样式是编辑器自己的，视频等嵌入只显示占位；
@@ -147,6 +149,69 @@ md.inline.ruler.before('emphasis', 'plume-icon', (state, silent) => {
 })
 md.renderer.rules.plume_icon = (tokens, idx) =>
   `<span class="pl-icon" title="图标 ${esc(tokens[idx].content)}（预览里不加载图标）">◆ ${esc(tokens[idx].content)}</span>`
+
+
+// ---------- 数学公式：$行内$ 与 $$块级$$（KaTeX，和 plume 一样） ----------
+function tex(src, display) {
+  try { return katex.renderToString(src, { displayMode: display, throwOnError: false, output: 'html' }) }
+  catch (e) { return `<code class="math-error">${esc(src)}</code>` }
+}
+md.inline.ruler.after('escape', 'plume-math', (state, silent) => {
+  const src = state.src
+  const p = state.pos
+  if (src.charCodeAt(p) !== 0x24) return false
+  const dbl = src.charCodeAt(p + 1) === 0x24
+  const d = dbl ? '$$' : '$'
+  const from = p + d.length
+  if (!dbl && /\s/.test(src[from] || ' ')) return false
+  let end = from
+  for (;;) {
+    end = src.indexOf(d, end)
+    if (end < 0) return false
+    if (src[end - 1] === '\\') { end += 1; continue }
+    break
+  }
+  if (end === from) return false
+  if (!dbl && (/\s/.test(src[end - 1]) || /\d/.test(src[end + 1] || ''))) return false
+  if (!silent) {
+    const t = state.push('plume_math', 'span', 0)
+    t.content = src.slice(from, end)
+    t.meta = { display: dbl }
+  }
+  state.pos = end + d.length
+  return true
+})
+md.renderer.rules.plume_math = (tokens, idx) => tex(tokens[idx].content, !!tokens[idx].meta?.display)
+md.block.ruler.before('fence', 'plume-math-block', (state, startLine, endLine, silent) => {
+  let pos = state.bMarks[startLine] + state.tShift[startLine]
+  let max = state.eMarks[startLine]
+  if (state.sCount[startLine] - state.blkIndent >= 4) return false
+  if (state.src.slice(pos, pos + 2) !== '$$') return false
+  const first = state.src.slice(pos + 2, max)
+  let body = ''
+  let line = startLine
+  let found = false
+  if (first.trim().endsWith('$$')) { body = first.trim().slice(0, -2); found = true }
+  else {
+    if (first.trim()) body = first + '\n'
+    while (++line < endLine) {
+      pos = state.bMarks[line] + state.tShift[line]
+      max = state.eMarks[line]
+      const text = state.src.slice(pos, max)
+      if (text.trim().endsWith('$$')) { body += text.trim().slice(0, -2); found = true; break }
+      body += text + '\n'
+    }
+  }
+  if (!found) return false
+  if (silent) return true
+  state.line = line + 1
+  const t = state.push('plume_math_block', 'div', 0)
+  t.content = body.trim()
+  t.map = [startLine, state.line]
+  t.block = true
+  return true
+}, { alt: ['paragraph', 'reference', 'blockquote', 'list'] })
+md.renderer.rules.plume_math_block = (tokens, idx) => `<div class="math-block">${tex(tokens[idx].content, true)}</div>\n`
 
 // ================= 结构化容器的渲染 =================
 
