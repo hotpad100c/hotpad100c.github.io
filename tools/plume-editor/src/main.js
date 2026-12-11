@@ -255,8 +255,28 @@ function schedulePreview() {
   previewTimer = setTimeout(renderPreview, 150)
 }
 function renderPreview() {
-  $('preview').innerHTML = renderMarkdown(view.state.doc.toString())
+  const el = $('preview')
+  // 重新渲染会重置交互状态：记下当前激活的标签页和折叠面板，渲染后按顺序还原
+  const tabs = [...el.querySelectorAll('.pl-tabs')].map((t) => t.querySelector('.pl-tab-btn.active')?.dataset.i)
+  const opens = [...el.querySelectorAll('details')].map((d) => d.open)
+  el.innerHTML = renderMarkdown(view.state.doc.toString())
+  el.querySelectorAll('.pl-tabs').forEach((t, n) => {
+    if (tabs[n] !== undefined) activateTab(t, tabs[n])
+  })
+  const ds = el.querySelectorAll('details')
+  if (ds.length === opens.length) ds.forEach((d, n) => { d.open = opens[n] })
 }
+function activateTab(box, i) {
+  for (const sel of ['.pl-tab-btn', '.pl-tab-panel']) {
+    for (const n of box.querySelectorAll(sel)) {
+      if (n.closest('.pl-tabs') === box) n.classList.toggle('active', n.dataset.i === String(i))
+    }
+  }
+}
+$('preview').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pl-tab-btn')
+  if (btn) activateTab(btn.closest('.pl-tabs'), btn.dataset.i)
+})
 
 // ---------- 视图：编辑 / 分栏 / 预览 ----------
 // 手机：编辑、预览二选一。桌面：编辑（隐藏预览）、分栏、预览（放大预览，隐藏编辑区）。
