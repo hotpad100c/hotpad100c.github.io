@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="180" viewBox="0 0 858 240" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="14" fill="#1f2933">
+<rect width="858" height="240" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">单次掉落的 next(bits) 调用次数（状态 69599930537515）</text>
+<rect x="32.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="51.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1</text>
+<text x="51.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="74.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="93.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">2</text>
+<text x="93.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="116.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="135.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">3</text>
+<text x="135.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="158.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="177.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">4</text>
+<text x="177.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="200.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="219.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">5</text>
+<text x="219.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="242.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="261.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">6</text>
+<text x="261.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="284.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="303.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">7</text>
+<text x="303.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">31</text>
+<rect x="326.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="345.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">8</text>
+<text x="345.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="368.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="387.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">9</text>
+<text x="387.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="410.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="429.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">10</text>
+<text x="429.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="452.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="471.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">11</text>
+<text x="471.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="494.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="513.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">12</text>
+<text x="513.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="536.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="555.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">13</text>
+<text x="555.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="578.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="597.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">14</text>
+<text x="597.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="620.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="639.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">15</text>
+<text x="639.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="662.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="681.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">16</text>
+<text x="681.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="704.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="723.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">17</text>
+<text x="723.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<rect x="746.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="765.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">18</text>
+<text x="765.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">26</text>
+<rect x="788.0" y="90.0" width="38.0" height="44.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="807.0" y="108.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">19</text>
+<text x="807.0" y="126.0" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="bold">27</text>
+<line x1="34.0" y1="144.0" x2="110.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="34.0" y1="138.0" x2="34.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="110.0" y1="138.0" x2="110.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<text x="72.0" y="164.0" font-size="12" text-anchor="middle" fill="#2563eb" font-weight="bold">出生 x</text>
+<text x="72.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">20.66900</text>
+<line x1="118.0" y1="144.0" x2="194.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="118.0" y1="138.0" x2="118.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="194.0" y1="138.0" x2="194.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<text x="156.0" y="164.0" font-size="12" text-anchor="middle" fill="#2563eb" font-weight="bold">出生 y</text>
+<text x="156.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">−58.84636</text>
+<line x1="202.0" y1="144.0" x2="278.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="202.0" y1="138.0" x2="202.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="278.0" y1="138.0" x2="278.0" y2="144.0" stroke="#2563eb" stroke-width="3"/>
+<text x="240.0" y="164.0" font-size="12" text-anchor="middle" fill="#2563eb" font-weight="bold">出生 z</text>
+<text x="240.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">−1.78200</text>
+<line x1="286.0" y1="144.0" x2="320.0" y2="144.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="286.0" y1="138.0" x2="286.0" y2="144.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="320.0" y1="138.0" x2="320.0" y2="144.0" stroke="#7c3aed" stroke-width="3"/>
+<text x="303.0" y="164.0" font-size="12" text-anchor="middle" fill="#7c3aed" font-weight="bold">数量</text>
+<text x="303.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">29</text>
+<line x1="328.0" y1="144.0" x2="488.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="328.0" y1="138.0" x2="328.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="488.0" y1="138.0" x2="488.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<text x="408.0" y="164.0" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="bold">初速 x</text>
+<text x="408.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">0.0288456</text>
+<line x1="496.0" y1="144.0" x2="656.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="496.0" y1="138.0" x2="496.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="656.0" y1="138.0" x2="656.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<text x="576.0" y="164.0" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="bold">初速 y</text>
+<text x="576.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">0.221374</text>
+<line x1="664.0" y1="144.0" x2="824.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="664.0" y1="138.0" x2="664.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="824.0" y1="138.0" x2="824.0" y2="144.0" stroke="#dc2626" stroke-width="3"/>
+<text x="744.0" y="164.0" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="bold">初速 z</text>
+<text x="744.0" y="182.0" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="normal">−0.0991326</text>
+<line x1="30.0" y1="214.0" x2="52.0" y2="214.0" stroke="#2563eb" stroke-width="3"/>
+<text x="58.0" y="220.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">nextDouble × 3：出生坐标</text>
+<line x1="380.0" y1="214.0" x2="402.0" y2="214.0" stroke="#7c3aed" stroke-width="3"/>
+<text x="408.0" y="220.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">nextInt(21)：堆叠数量</text>
+<line x1="682.0" y1="214.0" x2="704.0" y2="214.0" stroke="#dc2626" stroke-width="3"/>
+<text x="710.0" y="220.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">nextDouble × 6：初始速度</text>
+</svg>
