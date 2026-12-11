@@ -139,10 +139,48 @@ button:disabled, input:disabled, select:disabled { opacity: .45; }
 
 /* 桌面：并排显示，顶栏隐藏 */
 @media (min-width: 900px) {
-  .topbar .tabs { display: none; }
-  main { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
-  .pane { position: relative; display: flex !important; border-right: 1px solid var(--divider); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100%; }
+  .pane { position: relative; display: flex !important; min-width: 0; border-right: 1px solid var(--divider); }
   #pane-edit { padding-bottom: 0; }
   .toolbar { padding-left: 12px; position: sticky; bottom: auto; top: 0; border-top: 0; border-bottom: 1px solid var(--divider); order: -1; }
   .drawer { right: 0; left: auto; top: 0; bottom: 0; width: 380px; max-height: none; border-top: 0; border-left: 2px solid var(--brand-3); }
+}
+
+/* 「语法」下拉栏：做成和其它按钮一样的斜切块；iOS 上点开是系统选择器 */
+.chip-select { appearance: none; -webkit-appearance: none; padding: 0 22px 0 18px; width: 96px; text-overflow: ellipsis; color: var(--brand-1); font-weight: 700; }
+.chip-select option, .chip-select optgroup { font-family: var(--mono); color: initial; }
+
+/* 分栏按钮只在桌面显示 */
+.seg-split { display: none; }
+
+/* 编辑器里的实时样式：容器、@tab、plume 行内语法 */
+.cm-plume-fm { color: var(--text-3); background: var(--bg-alt); }
+.cm-plume-fence { color: var(--brand-1); font-weight: 700; background: var(--brand-soft); }
+.cm-plume-in { box-shadow: inset 2px 0 0 var(--brand-3); }
+.cm-plume-tab { color: var(--brand-1); font-weight: 700; }
+.cm-plume-mark { background: var(--brand-soft); color: var(--text-1); }
+.cm-plume-plot { background: var(--bg-soft); color: var(--text-2); border-bottom: 1px dashed var(--text-3); }
+.cm-plume-sup, .cm-plume-icon { color: var(--brand-2); }
+.cm-plume-embed { color: var(--brand-2); background: var(--bg-soft); }
+
+/* 预览里的新语法 */
+.plume-content mark { background: var(--brand-soft); color: var(--text-1); padding: 0 3px; }
+.plume-plot { background: var(--text-3); color: transparent; border-radius: 0; cursor: pointer; transition: color .15s, background .15s; }
+.plume-plot:hover, .plume-plot:active { background: var(--bg-soft); color: var(--text-1); }
+.plume-details { border: 1px solid var(--divider); background: var(--bg-alt); padding: 8px 14px; margin: 16px 0; }
+.plume-details summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--brand-1); }
+.plume-content input[type='checkbox'] { margin-right: 6px; }
+.plume-content .footnotes { font-size: .9em; color: var(--text-2); border-top: 1px solid var(--divider); margin-top: 2em; }
+
+@media (min-width: 900px) {
+  .seg-split { display: inline-flex; align-items: center; }
+  /* 隐藏预览：只剩编辑区 */
+  body[data-view='edit'] main { grid-template-columns: minmax(0, 1fr); }
+  body[data-view='edit'] #pane-preview { display: none !important; }
+  /* 放大预览：隐藏编辑区，预览铺满并放大字号 */
+  body[data-view='preview'] main { grid-template-columns: minmax(0, 1fr); }
+  body[data-view='preview'] #pane-edit { display: none !important; }
+  body[data-view='preview'] #pane-preview { border-right: 0; }
+  body[data-view='preview'] .plume-content { max-width: 960px; font-size: 18px; }
+  body[data-view='edit'] .toolbar { padding-left: max(12px, 3vw); }
 }

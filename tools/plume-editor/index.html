@@ -46,9 +46,10 @@
       <strong>Plume 编辑器</strong>
       <span id="save-status" class="save-status"></span>
     </div>
-    <div class="tabs" role="tablist">
-      <button id="tab-edit" class="seg active" role="tab">编辑</button>
-      <button id="tab-preview" class="seg" role="tab">预览</button>
+    <div class="tabs" role="tablist" aria-label="视图">
+      <button id="view-edit" class="seg" role="tab" title="只显示编辑区（隐藏预览）">编辑</button>
+      <button id="view-split" class="seg seg-split" role="tab" title="编辑和预览并排">分栏</button>
+      <button id="view-preview" class="seg" role="tab" title="放大预览（隐藏编辑区）">预览</button>
     </div>
     <button id="menu-btn" class="icon-btn" aria-label="文件">☰</button>
   </header>
