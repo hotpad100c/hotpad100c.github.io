@@ -5,6 +5,17 @@ description: 这是我的朋友们（AWA）
 permalink: /friends/
 contentPosition: after
 list:
+  -
+   link: https://takeneko.icu/
+   avatar: https://takeneko.icu/icon.png
+   desc: 他们说传奇不会飞，我愿意当那个飞物
+   socials:
+     -
+       icon: github
+       link: https://github.com/ZhuRuoLing
+     -
+       icon: bilibili
+       link: https://space.bilibili.com/408091828
 
   -
     name: ZXBHELLO
