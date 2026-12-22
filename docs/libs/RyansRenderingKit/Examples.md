@@ -83,7 +83,7 @@ ShapeRegistry.removeAll(Compat.id("my_mod", "examples"));
 @example cone_wire 同样的变化，只绘制边
 
 :::warning
-在 2.1.2 中，线框圆锥和线框圆柱总是显示为白色，`color` 与 `setBaseColor` 对它们不起作用。
+在 2.2.0 及更早版本中，线框圆锥和线框圆柱总是显示为白色，`color` 与 `setBaseColor` 对它们不起作用。
 :::
 
 ::::
@@ -103,7 +103,7 @@ ShapeRegistry.removeAll(Compat.id("my_mod", "examples"));
 @example cylinder_wire 绕竖直方向旋转的线框圆柱
 
 :::warning
-在 2.1.2 中，线框圆锥和线框圆柱总是显示为白色，`color` 与 `setBaseColor` 对它们不起作用。
+在 2.2.0 及更早版本中，线框圆锥和线框圆柱总是显示为白色，`color` 与 `setBaseColor` 对它们不起作用。
 :::
 
 ::::
@@ -241,4 +241,4 @@ label.setColor(0, Color.GREEN);
 
 ## DrawScope 示例
 
-`DrawScope`（2.2.0 起提供，尚未发布）让一个形状单独绘制，示例和说明见 [自定义图形](/RyansRenderingKit/Customization/#单独绘制-drawscope)。
+`DrawScope`（2.2.0 起提供）让一个形状单独绘制，示例和说明见 [自定义图形](/RyansRenderingKit/Customization/#单独绘制-drawscope)。

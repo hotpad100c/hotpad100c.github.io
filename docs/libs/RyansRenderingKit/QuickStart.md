@@ -17,7 +17,7 @@ repositories {
 ```
 
 :::warning
-Maven Central 上目前只有 1.x 版本，与本文档介绍的 2.x 写法不同。
+Maven Central 上目前只有 1.x 版本，与本文档介绍的 2.x 写法不同，见 [从 1.x 迁移](/RyansRenderingKit/Migration/)。
 :::
 
 ### ✦ 添加依赖
@@ -30,7 +30,7 @@ Maven Central 上目前只有 1.x 版本，与本文档介绍的 2.x 写法不�
 
 ```gradle
 dependencies {
-    modImplementation "com.github.hotpad100c:ryansrenderingkit:2.1.2-mc1.21.11"
+    modImplementation "com.github.hotpad100c:ryansrenderingkit:2.2.0-mc1.21.11"
 }
 ```
 
@@ -38,7 +38,7 @@ dependencies {
 
 ```gradle
 dependencies {
-    implementation "com.github.hotpad100c:ryansrenderingkit:2.1.2-mc26.3"
+    implementation "com.github.hotpad100c:ryansrenderingkit:2.2.0-mc26.3"
 }
 ```
 
@@ -228,7 +228,7 @@ shape.getId();
 @media sphere 左：seeThrough(true)，隔着方块也能看到；右：seeThrough(false)，被方块挡住
 
 :::tip
-文本、方块、物品和实体形状还可以单独绘制，并在绘制前后运行自己的代码，见 [DrawScope](/RyansRenderingKit/Customization/#单独绘制-drawscope)（2.2.0 起提供，尚未发布）。
+文本、方块、物品和实体形状还可以单独绘制，并在绘制前后运行自己的代码，见 [DrawScope](/RyansRenderingKit/Customization/#单独绘制-drawscope)（2.2.0 起提供）。
 :::
 
 ### 父子层级

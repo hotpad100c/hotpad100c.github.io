@@ -146,6 +146,13 @@ export default defineUserConfig({
         dir: 'libs/RyansRenderingKit',
         linkPrefix: '/RyansRenderingKit/',
         title: 'Ryan\'sRenderingKit',
+        sidebar: ['Overview', 'QuickStart', 'Transformer', 'Examples', 'Customization', 'Details', 'Migration'],
+      },
+      {
+        type: 'doc',
+        dir: 'libs/RyansRenderingKit/v1',
+        linkPrefix: '/RyansRenderingKit/v1/',
+        title: 'Ryan\'sRenderingKit 1.x',
         sidebar: ['Overview', 'QuickStart', 'Transformer', 'Examples', 'Customization', 'Details'],
       },
       
