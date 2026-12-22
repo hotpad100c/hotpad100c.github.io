@@ -51,7 +51,33 @@ Transformer 系统支持三种变换层级：**世界（world）**、**本地（
 
 ## TransformLayer（单层变换）
 
-> 上方 DefaultTransformer 中实际用于管理位置，旋转和缩放的角色。
+> 上方 DefaultTransformer 中实际用于管理位置、旋转和缩放的角色。world、local、matrix 各是一个 TransformLayer。
+
+需要对某一层单独操作时，可以直接取得它：
+
+```java
+TransformLayer world = shape.getTransformer().world();
+
+world.setPosition(new Vec3(0, 80, 0));
+world.setRotationDegrees(0, 45, 0);
+world.setScale(new Vec3(2, 2, 2));
+
+Vec3 target = world.getPosition(false);   // 目标值
+Vec3 current = world.getPosition(true);   // 插值后的当前值
+
+world.syncLastToTarget();                 // 整层跳到目标值
+world.position.syncLastToTarget();        // 只让位置跳到目标值
+```
+
+| 字段 | 类型 | 默认值 |
+| --- | --- | --- |
+| `position` | Vec3Transformer | (0, 0, 0) |
+| `rotation` | QuaternionTransformer | 无旋转 |
+| `scale` | Vec3Transformer | (1, 1, 1) |
+
+:::tip
+直接修改 `STATIC` 形状的变换器后，需要调用 `shape.refresh()` 才会重建缓存。
+:::
 
 ## ValueTransformer 及其子类
 

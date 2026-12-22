@@ -22,7 +22,7 @@ createTime: 2026/12/08 00:22:23
 > 添加与移除形状的唯一入口。`add` 返回 `ShapeHandle`，`addTransient` 添加只绘制一帧的形状。注册表根据形状的 `RenderLayer` 把它交给对应的层。
 
 - 渲染提示 (RenderHint)
-> `DYNAMIC`：每帧重新生成顶点。`STATIC`：构建一次后缓存在显存中，按 64 格区域分组，区域内有形状增删时只重建该区域。
+> `DYNAMIC`：每帧重新生成顶点。`STATIC`：构建一次后缓存在显存中，按 64 格区域分组，区域内有形状增删或改变时只重建该区域。
 
 - 渲染层 (RenderLayer)
 > `TRIANGLES`、`LINES`、`OBJECTS`。同层形状共享拓扑、剔除与混合设置，一起绘制；`OBJECTS` 层的形状（文本、方块、物品、实体）通过 Minecraft 自身的渲染器绘制。
@@ -31,10 +31,12 @@ createTime: 2026/12/08 00:22:23
 > 每帧按层绘制：先绘制 `DYNAMIC` 批量形状，再绘制缓存的 `STATIC` 区域，最后绘制 `OBJECTS` 层；之后清理一帧形状。半透明形状按到相机的距离从远到近排序，保证混合正确。
 
 - 渲染时代 (Era)
-> 不同 Minecraft 版本的渲染管线差异很大。本库按版本区间划分为四个时代，每个时代有独立的后端（`Era.BACKEND`）、Mixin 与文本 / 方块 / 物品 / 实体渲染器，上层代码对所有版本完全一致：
+> 不同 Minecraft 版本的渲染管线差异很大。本库按版本区间划分为六个时代，每个时代有独立的后端（`Era.BACKEND`）、Mixin 与文本 / 方块 / 物品 / 实体渲染器，上层代码对所有版本完全一致：
 >
 > | 时代 | 版本 |
 > | --- | --- |
+> | `glstate` | 1.14.4 |
+> | `legacy` | 1.15.2 – 1.16.5 |
 > | `gl` | 1.17 – 1.20.1 |
 > | `meshdata` | 1.20.6 – 1.21.4 |
 > | `pipeline` | 1.21.5 – 1.21.11 |
@@ -69,6 +71,7 @@ Shape 实例负责保存实际的空间坐标、顶点等几何数据，而库�
   - id   图形的标识符，`getId()`
   - transformer  Transformer类，图形的位置等信息，`getTransformer()`
   - transformFunction  每帧执行的回调，传入transformer，`getTransformFunction()` / `setTransformFunction()`
+  - ticker  每 tick 执行的回调，传入形状实例，`getTicker()` / `setTicker()`
   - renderHint  DYNAMIC 或 STATIC，`renderHint()`
   - renderLayer  所在的渲染层，`renderLayer()`
   - parent  可能的父图形，`getParent()` / `setParent()`

@@ -32,13 +32,13 @@ public class CustomQuadShape extends Shape {
     public CustomQuadShape(RenderHint hint,
                            Consumer<DefaultTransformer> transform,
                            Color color, Vec3 center, boolean seeThrough) {
-        super(hint.toRenderingType(), transform, color, center, seeThrough);
+        super(hint, transform, color, center, seeThrough);
         generateRawGeometry(false);
     }
 }
 ```
 
-需要额外可插值参数（半径、尺寸等）的图形，可以在构造方法中把 `this.transformer` 替换为对应的 `DefaultTransformer` 子类，参见 [变换器](/RyansRenderingKit/Transformer/)。
+需要额外可插值参数（半径、尺寸等）的图形，可以在构造方法中用 `setTransformer(...)` 换成对应的 `DefaultTransformer` 子类，参见 [变换器](/RyansRenderingKit/Transformer/)。
 
 ### 定义几何数据
 
@@ -57,7 +57,7 @@ protected abstract void generateRawGeometry(boolean lerp);
 
 `lerp` 为 `true` 时，请使用插值后的参数生成顶点（例如 `getRadius(true)`）。这样参数变化时，几何形状会逐帧平滑过渡。
 
-外部读取纯模型几何数据请使用 `getModelVertexes()` 与 `getIndexBuffer()`。`getModel(true)` 返回的顶点时应用全部变换后的世界坐标。
+外部读取纯模型几何数据请使用 `getModelVertexes()` 与 `getIndexBuffer()`。`getModel(true)` 返回的顶点是应用全部变换后的世界坐标。
 
 #### 示例 1：四边形
 
@@ -94,7 +94,7 @@ ShapeRegistry.add(
 
 ### 选择渲染层
 
-每个形状都属于一个 `RenderLayer`，同一层的形状被一合批绘制：
+每个形状都属于一个 `RenderLayer`，同一层的形状会被合批绘制：
 
 | RenderLayer | 内容 |
 | --- | --- |
@@ -156,7 +156,7 @@ public class CustomGridShape extends Shape implements DrawableLine {
 
     public CustomGridShape(RenderHint hint, Consumer<DefaultTransformer> transform,
                            Color color, Vec3 center, int cells, float width) {
-        super(hint.toRenderingType(), transform, color, center, false);
+        super(hint, transform, color, center, false);
         this.cells = cells;
         this.width = width;
         generateRawGeometry(false);

@@ -6,33 +6,49 @@ createTime: 2026/12/08 00:16:49
 
 ## 1. 导入
 
-### ✦ Maven 仓库
-本库[已上传至Maven Central](https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit)。因此只需要在`build.gradle` 加入依赖即可。
+### ✦ 添加仓库
 
-如果你使用 Architectury Loom / Fabric Loom，这里通常已经包含：
+2.x 版本通过 [JitPack](https://jitpack.io/#hotpad100c/ryansrenderingkit) 发布。在 `build.gradle` 中加入仓库：
 
 ```gradle
 repositories {
-    mavenCentral()
+    maven { url = "https://jitpack.io" }
 }
 ```
 
-如果不存在，请添加。随后，在你的`build.gradle` ,`dependencies {}` 中加入：
+:::warning
+Maven Central 上目前只有 1.x 版本，与本文档介绍的 2.x 写法不同。
+:::
 
 ### ✦ 添加依赖
+
+版本号的格式是 `{本库版本}-mc{Minecraft 版本}`，请选择与你的 Minecraft 版本对应的一个：
+
+::: code-tabs
+
+@tab Minecraft 1.21.11 及以下
+
+```gradle
+dependencies {
+    modImplementation "com.github.hotpad100c:ryansrenderingkit:2.1.2-mc1.21.11"
+}
+```
+
+@tab Minecraft 26.1 及以上
+
+```gradle
+dependencies {
+    implementation "com.github.hotpad100c:ryansrenderingkit:2.1.2-mc26.3"
+}
+```
+
+:::
+
+可用的版本号见 [GitHub 标签页](https://github.com/hotpad100c/ryansrenderingkit/tags)。某个版本第一次被请求时，JitPack 需要几分钟来构建它，如果超时请稍后重试。
 
 ::: info
 如果有必要，可以把本库直接打进你的模组 JAR 中。在 Fabric Loader，如果多个模组同时打包同一个子模组，一般会自动进行去重，只加载其中一个版本（通常是最新的兼容版本），而不会重复加载多个副本导致冲突。
 :::
-
-```gradle
-dependencies {
-    modImplementation "io.github.hotpad100c:ryansrenderingkit:{版本号}"
-}
-```
-
-`版本号` 请前往最新版本页面查看：
-[https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit](https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit)
 
 ## 2. 基础操作
 
@@ -53,11 +69,12 @@ ShapeHandle handle = ShapeRegistry.add(
 );
 ```
 
-`add` 返回一个 `ShapeHandle`。它持有形状的 ID 与性状自己（实例），之后也可以用它移除形状：
+`add` 返回一个 `ShapeHandle`。它持有形状的 ID 与形状实例，之后也可以用它移除形状：
 
 ```java
 handle.id();      // 形状的 ID
 handle.shape();   // 形状实例
+handle.refresh(); // 重建 STATIC 形状的缓存，见下文
 handle.remove();  // 移除形状及其子形状
 ```
 
@@ -84,9 +101,23 @@ ID 是可选的。不关心 ID 时，可以使用：
 | RenderHint | 绘制方式 | 适合 |
 | --- | --- | --- |
 | `DYNAMIC` | 每帧重新生成顶点 | 会移动、旋转、变形、变色的形状 |
-| `STATIC` | 加入时构建一次并缓存到显存，之后直接复用 | 数量多、长期不变的形状，例如区域标记、范围框 |
+| `STATIC` | 构建一次并缓存到显存，形状改变时才重建 | 数量多、很少改变的形状，例如区域标记、范围框 |
 
-`STATIC` 形状按所在位置被分组到 64×64×64 的区域中，每个区域一份缓存。加入或移除一个形状时，只会重建它所在的区域。要更新一个 `STATIC` 形状，用同一个 ID 重新 `add` 即可。
+`STATIC` 形状按所在位置被分组到 64×64×64 的区域中，每个区域一份缓存。加入、移除或修改一个形状时，只会重建受影响的区域。
+
+`STATIC` 形状加入后仍然可以修改，不需要重新 `add`：
+
+- `setWorldPosition`、`setBaseColor` 等 `Shape` 自身的方法会自动刷新缓存，下一帧生效。
+- 直接修改 `transformer` 时，改完后需要调用一次 `refresh()`：
+
+```java
+box.setWorldPosition(new Vec3(0, 80, 0));                       // 自动刷新
+
+box.getTransformer().setShapeWorldRotationDegrees(0, 45, 0);
+box.refresh();                                                  // 手动刷新，也可以用 handle.refresh()
+```
+
+`refresh()` 会连同子形状一起刷新，同一帧内多次调用只重建一次。`STATIC` 形状的修改没有插值，会直接跳到新的状态。
 
 :::tip
 文本、方块、物品、实体形状由 Minecraft 自身的渲染器绘制，直接调用无参的 `build()`。
@@ -109,7 +140,7 @@ SphereShape coolSphere = ShapeGenerator.generateSphere()
 回调传入该形状的 `transformer`，通过它控制形状每一帧的位置、旋转、缩放和模型参数；`transformer.getShape()` 返回形状实例本身。
 
 :::info
-`STATIC` 形状只在构建缓存时执行一次回调。需要每帧运动的形状请使用 `DYNAMIC`。
+`STATIC` 形状只在构建或重建缓存时执行这个回调。需要每帧运动的形状请使用 `DYNAMIC`。
 :::
 
 构建之后也可以替换回调：
@@ -117,6 +148,44 @@ SphereShape coolSphere = ShapeGenerator.generateSphere()
 ```java
 coolSphere.setTransformFunction(t -> { /* ... */ });
 ```
+
+### 每 tick 逻辑：ticker 回调
+
+`.ticker(...)` 设置一个每客户端 tick 执行一次的回调，传入形状实例。不依赖帧率的逻辑适合放在这里，例如按固定速度移动、计时、检查游戏状态：
+
+```java
+BoxShape movingBox = ShapeGenerator.generateBoxFace()
+        .pos(new Vec3(0, 80, 0))
+        .size(new Vec3(1, 1, 1))
+        .color(Color.CYAN)
+        .construction(BoxShape.BoxConstructionType.CENTER_AND_DIMENSIONS)
+        .ticker(shape -> {                                             // [!code ++]
+            int ticks = shape.getCustomData("ticks", 0) + 1;           // [!code ++]
+            shape.putCustomData("ticks", ticks);                       // [!code ++]
+            shape.setWorldPosition(new Vec3(ticks * 0.2, 80, 0));      // [!code ++]
+        })                                                             // [!code ++]
+        .build(RenderHint.DYNAMIC);
+```
+
+`DYNAMIC` 形状会在两个 tick 之间插值，所以每 tick 只设置一次目标，画面仍然平滑。
+
+| | `transform` | `ticker` |
+| --- | --- | --- |
+| 执行时机 | 每帧，绘制之前 | 每个客户端 tick 开始时 |
+| 传入参数 | 形状的 `transformer` | 形状实例 |
+| `STATIC` 形状 | 只在构建缓存时执行 | 每 tick 执行，修改后重建缓存 |
+| 适合 | 跟随相机或鼠标、按时间计算的动画 | 固定速度的运动、计时、状态检查 |
+
+形状加入世界后 `ticker` 才会执行，移除后停止。构建之后也可以替换或取消它：
+
+```java
+movingBox.setTicker(shape -> { /* ... */ });
+movingBox.setTicker(null);  // 停止
+```
+
+:::warning
+`disable()` 不会停止 `ticker`。需要暂停时请使用 `setTicker(null)`。
+:::
 
 :::tip
 持有形状实例时，也可以在任何其它逻辑（tick 事件、命令、网络包处理等）中直接修改它，只要是在客户端线程上。

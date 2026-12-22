@@ -18,9 +18,8 @@ config:
           text: Github仓库
           link: https://github.com/hotpad100c/ryansrenderingkit/tree/MultiVersion
         - theme: alt
-          text: Maven仓库
-          link: >-
-            https://mvnrepository.com/artifact/io.github.hotpad100c/ryansrenderingkit
+          text: JitPack
+          link: https://jitpack.io/#hotpad100c/ryansrenderingkit
   - type: custom
 title: 概览
 createTime: 2026/12/08 00:16:49
@@ -39,7 +38,7 @@ Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提�
 
 通过将复杂的三维图形渲染过程抽象成简单直观的对象操作，开发者能够无需关心**图形行为**之外的其它渲染技术细节，大大提高工作效率。
 
-该库可以在 ==1.17 到 26.3== 版本的所有 Minecraft 中运行。 
+该库可以在 ==1.14.4 到 26.4== 的 Minecraft 中运行。
 
 ::::
 

@@ -89,7 +89,7 @@ t.setShapeWorldRotationDegrees(time * 4, 0, 0);
 t.setShapeWorldPivot(new Vec3(t.getWorldPivot().x(), 0, offset * 1));
 ```
 
-组合本地旋转与世界旋转，并偏移世界锚点。作为 `STATIC` 形状，回调在构建缓存时执行，形状以当时的姿态被缓存下来，之后不该再改变。
+组合本地旋转与世界旋转，并偏移世界锚点。作为 `STATIC` 形状，回调只在构建缓存时执行，所以它停在当时的姿态，不会一直旋转。之后调用 `refresh()` 或修改形状时，缓存会重建，回调也会再执行一次。
 
 :::
 
@@ -633,6 +633,7 @@ t.setShapeWorldRotationDegrees(time * 1.5f, time * 2.5f, time * 0.5f);
   - "§e你好" （黄色）
   - "§aAWA" （绿色）
   - "§dBillBoardMode.ALL" （品红色）
+  - "Component: styled"（用 `addText(Component)` 加入，"styled" 为红色、加粗、带下划线）
 - **文本颜色**: 青色、黄色、绿色、品红色
 
 **变换效果**:
@@ -645,7 +646,7 @@ t.setShapeMatrixPivot(
 
 **特性**: 
 - 多行文本显示
-- 支持Minecraft颜色代码
+- 支持Minecraft颜色代码，也可以直接使用 `Component`
 - 始终面向玩家（公告牌效果）
 - 轻微上下浮动
 
@@ -701,6 +702,30 @@ double d = anchor1.getTransformer().getWorldPivot().distanceTo(anchor2.getTransf
 ```
 
 **功能**: 显示两个可移动锚点之间的实时距离测量。
+
+@tab 逐行添加文本
+
+用 `addText` 一次添加一行，颜色跟着这一行一起写。文本可以是 `String`，也可以是 `Component`：
+
+```java
+TextShape label = ShapeGenerator.generateText()
+        .pos(new Vec3(0, 80, 0))
+        .billBoardMode(TextShape.BillBoardMode.ALL)
+        .addText("普通文本", Color.CYAN)
+        .addText(Component.translatable("block.minecraft.stone"), Color.YELLOW)
+        .addText(Component.literal("带样式的文本").withStyle(ChatFormatting.RED, ChatFormatting.BOLD))
+        .build();
+```
+
+`Component` 自带的颜色优先于这一行的颜色。构建之后可以逐行修改：
+
+```java
+label.setText(0, "新的内容");
+label.setText(1, Component.translatable("block.minecraft.dirt"));
+label.setColor(0, Color.GREEN);
+```
+
+`Component.literal` 与 `Component.translatable` 从 Minecraft 1.19 起可用，更早的版本请用 `new TextComponent(...)` 与 `new TranslatableComponent(...)`。
 
 :::
 
@@ -816,6 +841,77 @@ shape.forceSetEnd(anchor2.getTransformer().getShapeWorldPivot(false));
 2. 白色线段会自动连接两个球体
 3. 文本标签显示精确距离（保留两位小数）
 4. 标签会智能定位在线段中间靠近玩家的位置
+
+:::
+
+## ticker 示例
+
+`ticker` 每个客户端 tick 执行一次，说明见 [快速开始](/RyansRenderingKit/QuickStart/)。三个示例共用下面的辅助函数：
+
+```java
+// 形状自己的计时器
+static int nextTick(Shape shape) {
+    int tick = shape.getCustomData("ticks", 0) + 1;
+    shape.putCustomData("ticks", tick);
+    return tick;
+}
+
+// 在 0 与 length 之间往返
+static double pingPong(int tick, double speed, double length) {
+    double d = (tick * speed) % (2 * length);
+    return d <= length ? d : 2 * length - d;
+}
+```
+
+::: tabs#ticker
+
+@tab:active 平滑移动
+
+**ID**: `ryansrenderingkit:test/ticker_smooth`
+
+```java
+ShapeGenerator.generateBoxFace()
+        .pos(new Vec3(0, 0.5, 14))
+        .size(new Vec3(1, 1, 1))
+        .color(new Color(0, 200, 255, 200))
+        .construction(BoxShape.BoxConstructionType.CENTER_AND_DIMENSIONS)
+        .ticker(s -> s.setWorldPosition(new Vec3(pingPong(nextTick(s), 0.2, 10), 0.5, 14)))
+        .build(RenderHint.DYNAMIC);
+```
+
+每 tick 移动 0.2 格，在 10 格内往返。`DYNAMIC` 形状会在 tick 之间插值，所以移动是平滑的。
+
+@tab STATIC 形状
+
+**ID**: `ryansrenderingkit:test/ticker_static`
+
+```java
+ShapeGenerator.generateBoxFace()
+        .pos(new Vec3(0, 0.5, 20))
+        .size(new Vec3(1, 1, 1))
+        .color(new Color(255, 170, 0, 200))
+        .construction(BoxShape.BoxConstructionType.CENTER_AND_DIMENSIONS)
+        .ticker(s -> s.setWorldPosition(new Vec3(pingPong(nextTick(s), 1, 80), 0.5, 20)))
+        .build(RenderHint.STATIC);
+```
+
+`setWorldPosition` 会自动刷新缓存，因此 `STATIC` 形状也能移动，但没有插值，每 tick 跳一格。这个示例每 tick 都重建缓存，只用来说明行为；持续运动的形状请使用 `DYNAMIC`。
+
+@tab 停止与恢复
+
+**ID**: `ryansrenderingkit:test/ticker_stopping`
+
+```java
+Consumer<Shape> move = s -> s.setWorldPosition(new Vec3(pingPong(nextTick(s), 0.2, 10), 0.5, 26));
+
+shape.setTicker(null);             // 停在原地
+shape.setTicker(move);             // 继续移动
+
+ShapeRegistry.remove(id);          // 移除后 ticker 不再执行
+ShapeRegistry.add(id, shape);      // 重新加入后，从消失的位置继续
+```
+
+示例每 60 tick 切换一次状态：运行、取消 `ticker`、移除形状。
 
 :::
 
