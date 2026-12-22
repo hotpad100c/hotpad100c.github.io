@@ -5,6 +5,7 @@ import type { Plugin } from 'vuepress/core'
 import { cp, readFile, stat } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
+import { rrkExamples } from './rrkExamples'
 
 /**
  * 镜像站点（scripts/mirror.mjs 抓取到 docs/.vuepress/mirror-dist/）在网站上的地址是 /mirror/<name>/。
@@ -91,6 +92,13 @@ const homePostsPlugin = (): Plugin => ({
 })
 
 export default defineUserConfig({
+  // RRK 文档的加宽布局（styles/rrk.css）和示例语法（rrkExamples.ts）
+  extendsPage: (page) => {
+    if (!page.path.startsWith('/RyansRenderingKit/')) return
+    page.frontmatter.pageClass = page.path.endsWith('/Examples/') ? 'rrk-doc rrk-examples' : 'rrk-doc'
+  },
+  extendsMarkdown: (md) => { rrkExamples(md) },
+
   lang: "zh-CN",
   title: "Ryan100c的博客",
   description: "杂七杂八的东西！",

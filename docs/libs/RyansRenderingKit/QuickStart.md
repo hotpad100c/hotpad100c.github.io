@@ -69,6 +69,8 @@ ShapeHandle handle = ShapeRegistry.add(
 );
 ```
 
+@media quickstart_sphere 上面的代码画出的球体
+
 `add` 返回一个 `ShapeHandle`。它持有形状的 ID 与形状实例，之后也可以用它移除形状：
 
 ```java
@@ -221,6 +223,14 @@ shape.isTransient();   // 是否为一帧形状
 shape.getId();
 ```
 
+是否穿墙可见在构建时用 `.seeThrough(true)` 决定：
+
+@media sphere 左：seeThrough(true)，隔着方块也能看到；右：seeThrough(false)，被方块挡住
+
+:::tip
+文本、方块、物品和实体形状还可以单独绘制，并在绘制前后运行自己的代码，见 [DrawScope](/RyansRenderingKit/Customization/#单独绘制-drawscope)（2.2.0 起提供，尚未发布）。
+:::
+
 ### 父子层级
 
 形状可以组成层级。子形状跟随父形状的世界变换，在此基础上叠加自己的变换：
@@ -231,6 +241,8 @@ parent.addChild(child);        // 或 child.setParent(parent)
 ShapeRegistry.add(Compat.id("my_mod", "solar/sun"), parent);
 ShapeRegistry.add(Compat.id("my_mod", "solar/earth"), child);
 ```
+
+@media sphere_family 橙色球是父形状，蓝色球是它的子形状，紫色球又是蓝色球的子形状
 
 - 子形状同样需要通过 `ShapeRegistry.add` 加入，才会被绘制。
 - 移除父形状时，它的所有子形状会一起被移除。
