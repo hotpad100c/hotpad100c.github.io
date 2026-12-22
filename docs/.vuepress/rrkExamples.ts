@@ -1,0 +1,64 @@
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import path from 'node:path'
+
+/**
+ * RRK 文档的示例语法，单独占一行：
+ *   @example 名字 说明    画面 + 代码
+ *   @media 名字 说明      只有画面
+ *   @snippet 名字         只有代码
+ * 代码取自 docs/libs/RyansRenderingKit/examples/DocExamples.java 里同名的 region，
+ * 画面是 public/RyansRenderingKit/media/ 下同名的 .webp（会动的另有 .mp4）。
+ */
+const SOURCE = path.resolve(process.cwd(), 'docs/libs/RyansRenderingKit/examples/DocExamples.java')
+const MEDIA = path.resolve(process.cwd(), 'docs/.vuepress/public/RyansRenderingKit/media')
+
+let cache = { time: 0, regions: new Map<string, string>() }
+
+function regions(): Map<string, string> {
+  const time = statSync(SOURCE).mtimeMs
+  if (time === cache.time) return cache.regions
+  const found = new Map<string, string>()
+  const lines = readFileSync(SOURCE, 'utf-8').split(/\r?\n/)
+  for (let i = 0; i < lines.length; i++) {
+    const name = lines[i].match(/^\s*\/\/ region (\w+)\s*$/)?.[1]
+    if (!name) continue
+    const body: string[] = []
+    while (++i < lines.length && !/^\s*\/\/ endregion\s*$/.test(lines[i])) body.push(lines[i])
+    const indent = Math.min(...body.filter(l => l.trim()).map(l => l.match(/^ */)![0].length))
+    found.set(name, `${body.map(l => l.slice(indent)).join('\n')}\n`)
+  }
+  cache = { time, regions: found }
+  return found
+}
+
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+export function rrkExamples(md: any): void {
+  md.block.ruler.before('fence', 'rrk_example', (state: any, startLine: number, _end: number, silent: boolean) => {
+    const line = state.src.slice(state.bMarks[startLine] + state.tShift[startLine], state.eMarks[startLine])
+    const match = line.match(/^@(example|media|snippet) (\w+)(?: (.+))?$/)
+    if (!match) return false
+    if (silent) return true
+    const [, kind, name, alt = ''] = match
+
+    const html = (content: string) => { state.push('html_block', '', 0).content = content }
+    if (kind !== 'snippet') {
+      if (!existsSync(path.join(MEDIA, `${name}.webp`))) throw new Error(`RRK 示例缺少画面：${name}`)
+      const video = existsSync(path.join(MEDIA, `${name}.mp4`))
+      const media = `<RrkMedia name="${name}" alt="${escape(alt)}"${video ? ' video' : ''} />\n`
+      html(kind === 'example' ? `<div class="rrk-example"><div class="rrk-example-grid">${media}<div class="rrk-example-code">\n` : media)
+    }
+    if (kind !== 'media') {
+      const code = regions().get(name)
+      if (!code) throw new Error(`DocExamples.java 里没有 region ${name}`)
+      const fence = state.push('fence', 'code', 0)
+      fence.info = 'java'
+      fence.content = code
+      fence.markup = '```'
+      fence.map = [startLine, startLine + 1]
+    }
+    if (kind === 'example') html('</div></div></div>\n')
+    state.line = startLine + 1
+    return true
+  }, { alt: ['paragraph', 'list'] })
+}

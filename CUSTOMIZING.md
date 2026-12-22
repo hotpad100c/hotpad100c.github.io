@@ -35,7 +35,19 @@ docs/
 
 ### 更新 RyansRenderingKit 文档
 
-页面在 `docs/libs/RyansRenderingKit/`，侧边栏顺序在 `config.ts` 的 `sidebar`，显示的名字是各页的 `title`。加一页时：新建 `Xxx.md`，写上 `title` 和 `permalink: /RyansRenderingKit/Xxx/`，再把 `'Xxx'` 加进 `sidebar`。图片放进 `docs/libs/RyansRenderingKit/media/<页面名>/`。
+页面在 `docs/libs/RyansRenderingKit/`，侧边栏顺序在 `config.ts` 的 `sidebar`，显示的名字是各页的 `title`。加一页时：新建 `Xxx.md`，写上 `title` 和 `permalink: /RyansRenderingKit/Xxx/`，再把 `'Xxx'` 加进 `sidebar`。
+
+RRK 页面比博客其他页面宽，样式在 `styles/rrk.css`，只对带 `rrk-doc` 的页面生效（`config.ts` 的 `extendsPage` 会自动加上）。
+
+示例的代码和画面来自同一份源码 `docs/libs/RyansRenderingKit/examples/DocExamples.java`，用 `// region 名字` 和 `// endregion` 分段。页面里单独写一行：
+
+| 写法 | 效果 |
+| --- | --- |
+| `@example 名字 说明` | 画面 + 代码 |
+| `@media 名字 说明` | 只有画面 |
+| `@snippet 名字` | 只有代码 |
+
+画面放在 `docs/.vuepress/public/RyansRenderingKit/media/`：静态图是 `名字.webp`（1280×720），会动的再加一个 `名字.mp4`（960×540，无声），这时 `.webp` 是它的封面。名字写错或缺文件时构建会报错。改了示例代码后画面要重新拍摄，拍摄工具在 RRK 仓库的 `src/visual-docs/`（只在本机，不提交）。标签页里再放提示块时，外层标签页要用四个冒号 `::::`。
 
 ## 文件一览
 

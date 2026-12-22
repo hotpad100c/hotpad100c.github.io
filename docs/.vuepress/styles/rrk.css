@@ -1,0 +1,59 @@
+/**
+ * RRK 文档专用样式。config.ts 的 extendsPage 给 /RyansRenderingKit/ 下的页面加上 rrk-doc，
+ * 这里的规则都以它开头，不影响博客文章和其他页面。
+ */
+@media (min-width: 960px) {
+  .rrk-doc { --vp-sidebar-width: 232px; }
+}
+@media (min-width: 1280px) {
+  .rrk-doc { --vp-layout-max-width: min(100vw, 1920px); }
+  .rrk-doc .vp-doc-container.has-aside .content-container { max-width: none; }
+}
+/* 示例页要并排放画面和代码：窗口不够宽时把右侧目录的位置让给正文 */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .rrk-examples .vp-doc-container .aside { display: none; }
+}
+
+/* 文字限制行宽，代码、表格、画面用满宽 */
+.rrk-doc .vp-doc.plume-content > div > :is(p, ul, ol, blockquote),
+.rrk-doc .vp-doc.plume-content > :is(p, ul, ol, blockquote) { max-width: 880px; }
+
+.rrk-doc .vp-home-doc-hero .image-container { width: auto; max-width: 480px; height: auto; transform: none; }
+.rrk-doc .vp-home-doc-hero .image { min-height: 0; margin: 0 0 24px; }
+.rrk-doc .vp-home-doc-hero .image-src { position: static; width: 100%; max-width: 100%; max-height: none; transform: none; }
+@media (min-width: 960px) {
+  .rrk-doc .vp-home-doc-hero .image { align-self: center; margin: 0; }
+}
+
+.rrk-media { margin: 16px 0; }
+.rrk-media :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+}
+.rrk-media figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+.rrk-doc .plume-content .rrk-media { max-width: 880px; }
+
+.rrk-example { container-type: inline-size; }
+.rrk-doc .plume-content .rrk-example .rrk-media { max-width: none; }
+.rrk-example-code { min-width: 0; }
+.rrk-example-code > div[class*='language-'] { margin-top: 0; }
+@container (min-width: 820px) {
+  .rrk-example-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: start;
+    margin: 16px 0;
+  }
+  .rrk-example-grid .rrk-media { position: sticky; top: calc(var(--vp-nav-height) + 16px); margin: 0; }
+  .rrk-example-code > div[class*='language-'] { margin-bottom: 0; }
+}

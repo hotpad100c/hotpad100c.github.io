@@ -3,6 +3,7 @@ import { defineClientConfig } from 'vuepress/client'
 import './styles/index.css'
 import './styles/slant.css'
 import './styles/fractal.css'
+import './styles/rrk.css'
 import NavPage from './components/NavPage.vue'
 import HomeSlant from './components/home/HomeSlant.vue'
 import SlantPage from './components/slant/SlantPage.vue'
@@ -13,6 +14,7 @@ import SkillIcons from './components/slant/SkillIcons.vue'
 import SocialButtons from './components/slant/SocialButtons.vue'
 import ContactList from './components/slant/ContactList.vue'
 import MirrorFrame from './components/slant/MirrorFrame.vue'
+import RrkMedia from './components/rrk/RrkMedia.vue'
 import FractalBackground from './components/fractal/FractalBackground.vue'
 
 /**
@@ -51,6 +53,8 @@ export default defineClientConfig({
     app.component('ContactList', ContactList)
     // 镜像站点（用法见 CUSTOMIZING.md「镜像站点」）
     app.component('MirrorFrame', MirrorFrame)
+    // RRK 文档的图片和视频（由 rrkExamples.ts 生成）
+    app.component('RrkMedia', RrkMedia)
 
     if (!__VUEPRESS_SSR__) {
       router.onError((err, to) => {

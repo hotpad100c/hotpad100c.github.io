@@ -61,27 +61,7 @@ protected abstract void generateRawGeometry(boolean lerp);
 
 #### 示例 1：四边形
 
-```java
-public class CustomQuadShape extends Shape {
-
-    // 构造方法见上文
-
-    @Override
-    protected void generateRawGeometry(boolean lerp) {
-        modelVertexes.clear();
-
-        modelVertexes.add(new Vec3(-0.5, -0.5, 0)); // 0
-        modelVertexes.add(new Vec3( 0.5, -0.5, 0)); // 1
-        modelVertexes.add(new Vec3( 0.5,  0.5, 0)); // 2
-        modelVertexes.add(new Vec3(-0.5,  0.5, 0)); // 3
-
-        indexBuffer = new int[]{
-            0, 1, 2,
-            2, 3, 0
-        };
-    }
-}
-```
+@snippet custom_quad
 
 加入世界的方式与内置形状相同：
 
@@ -91,6 +71,8 @@ ShapeRegistry.add(
         new CustomQuadShape(RenderHint.DYNAMIC, t -> {}, Color.ORANGE, new Vec3(0, 80, 0), false)
 );
 ```
+
+@media quad 自定义四边形，放大到 3 格
 
 ### 选择渲染层
 
@@ -148,44 +130,42 @@ protected void drawInternal(VertexBuilder builder) {
 
 #### 示例 2：网格线
 
-```java
-public class CustomGridShape extends Shape implements DrawableLine {
-
-    private final int cells;
-    private final float width;
-
-    public CustomGridShape(RenderHint hint, Consumer<DefaultTransformer> transform,
-                           Color color, Vec3 center, int cells, float width) {
-        super(hint, transform, color, center, false);
-        this.cells = cells;
-        this.width = width;
-        generateRawGeometry(false);
-    }
-
-    @Override
-    protected void generateRawGeometry(boolean lerp) {
-        modelVertexes.clear();
-        float half = cells / 2f;
-        for (int i = 0; i <= cells; i++) {
-            float o = i - half;
-            modelVertexes.add(new Vec3(o, 0, -half));
-            modelVertexes.add(new Vec3(o, 0,  half));
-            modelVertexes.add(new Vec3(-half, 0, o));
-            modelVertexes.add(new Vec3( half, 0, o));
-        }
-        indexBuffer = new int[modelVertexes.size()];
-        for (int i = 0; i < indexBuffer.length; i++) indexBuffer[i] = i;
-    }
-
-    @Override
-    protected void drawInternal(VertexBuilder builder) {
-        Era.BACKEND.applyLineWidth(width);
-        builder.putColor(getBaseColor());
-        for (int i = 0; i + 1 < indexBuffer.length; i += 2) {
-            builder.putLineSegment(modelVertexes.get(indexBuffer[i]), modelVertexes.get(indexBuffer[i + 1]), width);
-        }
-    }
-}
-```
+@example custom_grid 6×6 的网格，线宽为 3
 
 实现 `DrawableLine` 使它进入 `LINES` 层，`Era.BACKEND.applyLineWidth` 是模组提供的快捷方法，可以让线宽在所有支持的版本上一致生效。
+
+## 单独绘制：DrawScope
+
+::: warning 尚未发布
+`DrawScope` 从 2.2.0 起提供，该版本尚未发布，2.1.2 中没有它。
+:::
+
+`OBJECTS` 层的形状（文本、方块、物品、实体，以及放入该层的自定义形状）平时和原版的物体一起绘制，没有机会在某一个形状的前后插入自己的代码。给形状设置 `DrawScope` 后，它会单独绘制并立即提交，你的代码可以包在这次绘制的前后，例如切换渲染目标或渲染通道：
+
+```java
+text.setDrawScope((shape, draw) -> {
+    pushMyState();
+    try {
+        draw.run();
+    } finally {
+        popMyState();
+    }
+});
+```
+
+| 写法 | 效果 |
+| --- | --- |
+| `setDrawScope((shape, draw) -> ...)` | 单独绘制，并在前后运行自己的代码。不调用 `draw.run()` 会跳过这个形状 |
+| `setDrawScope(DrawScope.DIRECT)` | 单独绘制，不附加任何代码 |
+| `setDrawScope(null)` | 恢复默认，和原版的物体一起绘制 |
+
+@example draw_scope 四种形状各自单独绘制。只设置 DrawScope 不会改变外观
+
+它有以下限制：
+
+- 只支持 `OBJECTS` 层。对线条和三角形形状调用会抛出 `IllegalArgumentException`。
+- 不与原版的半透明物体排序。绘制的具体时机因 Minecraft 版本而异，只保证在不透明地形之后。
+- 每个形状单独提交一次，多个形状共用同一个 `DrawScope` 实例也是如此。大量使用会变慢。
+- 从 1.21.5 起，混合、深度等状态由渲染管线决定，在这里修改 GL 状态基本无效；从 26.2 起不能调用 GL。
+- 从 26.2 起，它在主渲染通道末尾运行，此时 `SubmitFrame.collector()` 为 `null`。自定义形状需要绘制到自己的 `SubmitNodeStorage` 并自行渲染。
+- 回调在渲染线程上执行。如果抛出异常，这一帧会跳过该形状，并只记录第一次错误。

@@ -9,7 +9,7 @@ config:
       name: Ryan'sRenderingKit
       text: 化繁为简
       tagline: 一个面向对象的渲染支持库
-      image: https://i.imgur.com/2FlFolC.png
+      image: /RyansRenderingKit/media/hero.webp
       actions:
         - theme: brand
           text: 快速开始
