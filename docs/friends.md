@@ -52,7 +52,7 @@ list:
     avatar: https://avatars.githubusercontent.com/u/28978806?v=4
     desc: 那定然是 ryannnnn！
     socials:
-    -
+      -
         icon: github
         link: https://github.com/Fallen-Breath
       -
