@@ -6,19 +6,22 @@ import path from 'node:path'
  *   @example 名字 说明    画面 + 代码
  *   @media 名字 说明      只有画面
  *   @snippet 名字         只有代码
- * 代码取自 docs/libs/RyansRenderingKit/examples/DocExamples.java 里同名的 region，
+ * 代码取自 docs/libs/RyansRenderingKit/examples/DocExamples.java 里同名的 region（v1/ 下的页面取自 v1/examples/DocExamplesV1.java），
  * 画面是 public/RyansRenderingKit/media/ 下同名的 .webp（会动的另有 .mp4）。
  */
-const SOURCE = path.resolve(process.cwd(), 'docs/libs/RyansRenderingKit/examples/DocExamples.java')
+const DOCS = path.resolve(process.cwd(), 'docs/libs/RyansRenderingKit')
+const SOURCE = path.join(DOCS, 'examples/DocExamples.java')
+const SOURCE_V1 = path.join(DOCS, 'v1/examples/DocExamplesV1.java')
 const MEDIA = path.resolve(process.cwd(), 'docs/.vuepress/public/RyansRenderingKit/media')
 
-let cache = { time: 0, regions: new Map<string, string>() }
+const caches = new Map<string, { time: number, regions: Map<string, string> }>()
 
-function regions(): Map<string, string> {
-  const time = statSync(SOURCE).mtimeMs
-  if (time === cache.time) return cache.regions
+function regions(source: string): Map<string, string> {
+  const time = statSync(source).mtimeMs
+  const cached = caches.get(source)
+  if (cached?.time === time) return cached.regions
   const found = new Map<string, string>()
-  const lines = readFileSync(SOURCE, 'utf-8').split(/\r?\n/)
+  const lines = readFileSync(source, 'utf-8').split(/\r?\n/)
   for (let i = 0; i < lines.length; i++) {
     const name = lines[i].match(/^\s*\/\/ region (\w+)\s*$/)?.[1]
     if (!name) continue
@@ -27,7 +30,7 @@ function regions(): Map<string, string> {
     const indent = Math.min(...body.filter(l => l.trim()).map(l => l.match(/^ */)![0].length))
     found.set(name, `${body.map(l => l.slice(indent)).join('\n')}\n`)
   }
-  cache = { time, regions: found }
+  caches.set(source, { time, regions: found })
   return found
 }
 
@@ -49,8 +52,9 @@ export function rrkExamples(md: any): void {
       html(kind === 'example' ? `<div class="rrk-example"><div class="rrk-example-grid">${media}<div class="rrk-example-code">\n` : media)
     }
     if (kind !== 'media') {
-      const code = regions().get(name)
-      if (!code) throw new Error(`DocExamples.java 里没有 region ${name}`)
+      const source = /[\\/]v1[\\/]/.test(state.env.filePathRelative ?? '') ? SOURCE_V1 : SOURCE
+      const code = regions(source).get(name)
+      if (!code) throw new Error(`${path.basename(source)} 里没有 region ${name}`)
       const fence = state.push('fence', 'code', 0)
       fence.info = 'java'
       fence.content = code

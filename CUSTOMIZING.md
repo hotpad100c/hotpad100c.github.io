@@ -47,7 +47,9 @@ RRK 页面比博客其他页面宽，样式在 `styles/rrk.css`，只对带 `rrk
 | `@media 名字 说明` | 只有画面 |
 | `@snippet 名字` | 只有代码 |
 
-画面放在 `docs/.vuepress/public/RyansRenderingKit/media/`：静态图是 `名字.webp`（1280×720），会动的再加一个 `名字.mp4`（960×540，无声），这时 `.webp` 是它的封面。名字写错或缺文件时构建会报错。改了示例代码后画面要重新拍摄，拍摄工具在 RRK 仓库的 `src/visual-docs/`（只在本机，不提交）。标签页里再放提示块时，外层标签页要用四个冒号 `::::`。
+画面放在 `docs/.vuepress/public/RyansRenderingKit/media/`：静态图是 `名字.webp`（1280×720），会动的再加一个 `名字.mp4`（960×540，无声），这时 `.webp` 是它的封面。名字写错或缺文件时构建会报错。改了示例代码后画面要重新拍摄，拍摄工具在 RRK 仓库的 `src/visual-docs/`（只在本机，不提交）。1.x 的旧版文档在 `docs/libs/RyansRenderingKit/v1/`，网址是 `/RyansRenderingKit/v1/...`，它的示例代码来自 `v1/examples/DocExamplesV1.java`。侧栏顶部的版本切换是 `components/rrk/RrkVersions.vue`，新加两版都有的页面时要把名字加进它的 `SHARED`。
+
+标签页里再放提示块时，外层标签页要用四个冒号 `::::`。
 
 ## 文件一览
 

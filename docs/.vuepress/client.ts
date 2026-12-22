@@ -4,6 +4,7 @@ import './styles/index.css'
 import './styles/slant.css'
 import './styles/fractal.css'
 import './styles/rrk.css'
+import Layout from './layouts/Layout.vue'
 import NavPage from './components/NavPage.vue'
 import HomeSlant from './components/home/HomeSlant.vue'
 import SlantPage from './components/slant/SlantPage.vue'
@@ -39,6 +40,8 @@ function reloadTo(url: string): void {
 export default defineClientConfig({
   // 全站背景：实时渲染的 Julia 分形（参数见 components/fractal/fractalPages.json）
   rootComponents: [FractalBackground],
+  // 主题布局，侧栏顶部加上 RRK 文档的版本切换
+  layouts: { Layout },
   enhance({ app, router }) {
     app.component('NavPage', NavPage) // 添加这一行来注册 NavPage 组件
     // 首页区块（在 docs/README.md 的 config 里以 type: HomeSlant 使用）

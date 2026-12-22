@@ -20,6 +20,9 @@ config:
         - theme: alt
           text: JitPack
           link: https://jitpack.io/#hotpad100c/ryansrenderingkit
+        - theme: alt
+          text: 1.x 旧版文档
+          link: /RyansRenderingKit/v1/Overview/
   - type: custom
 title: 概览
 createTime: 2026/12/08 00:16:49
@@ -39,6 +42,8 @@ Ryan's Rendering Kit 是一个为 Minecraft 开发的 Fabric 模组库，它提�
 通过将复杂的三维图形渲染过程抽象成简单直观的对象操作，开发者能够无需关心**图形行为**之外的其它渲染技术细节，大大提高工作效率。
 
 该库可以在 ==1.14.4 到 26.4== 的 Minecraft 中运行。
+
+还在用 1.x？请看 [1.x 旧版文档](/RyansRenderingKit/v1/Overview/) 或 [从 1.x 迁移](/RyansRenderingKit/Migration/)。
 
 ::::
 

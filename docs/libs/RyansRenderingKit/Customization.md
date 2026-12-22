@@ -136,8 +136,8 @@ protected void drawInternal(VertexBuilder builder) {
 
 ## 单独绘制：DrawScope
 
-::: warning 尚未发布
-`DrawScope` 从 2.2.0 起提供，该版本尚未发布，2.1.2 中没有它。
+:::info
+`DrawScope` 从 2.2.0 起提供。
 :::
 
 `OBJECTS` 层的形状（文本、方块、物品、实体，以及放入该层的自定义形状）平时和原版的物体一起绘制，没有机会在某一个形状的前后插入自己的代码。给形状设置 `DrawScope` 后，它会单独绘制并立即提交，你的代码可以包在这次绘制的前后，例如切换渲染目标或渲染通道：
