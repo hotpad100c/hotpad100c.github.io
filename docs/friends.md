@@ -45,6 +45,22 @@ list:
       -
         icon: bilibili
         link: https://space.bilibili.com/617459560
+
+   -
+    name: Fallen_Breath
+    link: https://fallenbreath.me/
+    avatar: https://avatars.githubusercontent.com/u/28978806?v=4
+    desc: 那定然是 ryannnnn！
+    socials:
+    -
+        icon: github
+        link: https://github.com/Fallen-Breath
+      -
+        icon: bilibili
+        link: https://space.bilibili.com/4690315
+      -
+        icon: youtube
+        link: https://www.youtube.com/@FallenBreath
 ---
 
 也想交个朋友吗？向我发送[邮件](mailto:hotpad100c@gmail.com)或者向这个页面提交[Issue](https://github.com/hotpad100c/hotpad100c.github.io/issues)或[friends.md](https://github.com/hotpad100c/hotpad100c.github.io/blob/main/docs/friends.md)的[PR](https://github.com/hotpad100c/hotpad100c.github.io/pulls)!
