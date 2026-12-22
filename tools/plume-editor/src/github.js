@@ -22,10 +22,13 @@ const base64ToUtf8 = (b64) => {
 }
 
 export async function listPosts({ repo, branch, token }) {
-  const res = await fetch(`${API}/repos/${repo}/contents/docs/posts?ref=${encodeURIComponent(branch)}`, { headers: headers(token) })
+  const res = await fetch(`${API}/repos/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: headers(token) })
   if (!res.ok) throw new Error(`列出失败：HTTP ${res.status}`)
-  const items = await res.json()
-  return items.filter((i) => i.type === 'file' && /\.mdx?$/i.test(i.name)).map((i) => ({ path: i.path, name: i.name }))
+  const { tree } = await res.json()
+  const dir = 'docs/posts/'
+  return tree
+    .filter((i) => i.type === 'blob' && i.path.startsWith(dir) && /\.mdx?$/i.test(i.path))
+    .map((i) => ({ path: i.path, name: i.path.slice(dir.length) }))
 }
 
 export async function readFile({ repo, branch, token, path }) {

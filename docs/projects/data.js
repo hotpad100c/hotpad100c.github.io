@@ -172,7 +172,7 @@ export const navData = [
         title: 'RyansRenderingKit',
         description: '简单的Minecraft，Fabric渲染库',
         detail: '是的。', 
-        url: '/RyansRenderingKit/Overview',
+        url: '/RyansRenderingKit/Overview/',
         cover: 'https://i.imgur.com/OV8wj8t.png'
       },
       {

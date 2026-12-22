@@ -13,7 +13,7 @@
  *   一个样本算不完时分成几条横带画，不会卡住页面
  * - 只在滚动、换页、换主题、改窗口大小时重画，累积完成后不占 GPU
  * - 系统设置了「减少动态效果」时不随滚动变化、换页不过渡
- * - 不支持 WebGL 时退回到静态背景图 docs/images/bg-main.jpg
+ * - 不支持 WebGL 时退回到静态背景图 docs/.vuepress/assets/bg-main.jpg
  * - 地址后面加 ?fractal-debug 会在右下角显示累积的样本数、分辨率和运动时的帧率
  * - 地址后面加 ?fractal-tune 打开调节器（FractalTuner.vue）：实时调分形位置、面板透明度等，并导出参数
  */

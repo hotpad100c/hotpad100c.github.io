@@ -4,6 +4,39 @@
 
 整套样式只用 Vue 组件 + CSS 覆盖 Plume 主题，没有改主题源码。导航栏、搜索、深浅色切换、文章列表、标签、评论等仍然是 Plume 提供的。
 
+## 内容放在哪里
+
+```
+docs/
+├─ README.md               首页
+├─ about/  projects/       「关于」「项目」页（项目列表在 projects/data.js）
+├─ friends.md              友链
+├─ posts/                  文章，一级目录就是网站上的分类
+│  ├─ block-updates/       方块更新
+│  ├─ redstone/            红石
+│  ├─ entities/            实体
+│  └─ client/              客户端与渲染
+│     ├─ shader-hell.md    文章
+│     └─ media/<文章名>/    这篇文章的图片
+├─ libs/                   库文档，每个库一个目录
+│  └─ RyansRenderingKit/   渲染库
+├─ mcCodeIndex/            Minecraft 代码索引（数据包、世界事件）
+├─ tools/                  网页工具的页面
+└─ .vuepress/              配置、组件、样式；assets/ 是组件用的图片，public/ 原样发布
+```
+
+### 约定
+
+- **文件名**：文章、图片用小写英文加连字符（`qc-origin.md`）。中文标题写在 `title` 里。
+- **网址**：由 `permalink` 决定，结尾要写 `/`，这样文件可以随意移动。例外：`mcCodeIndex/` 的网址结尾没有 `/`，移动或改名会变成 404，保持原位。已发布文章的 `permalink` 不要改，否则旧链接和评论会失效。
+- **标题层级**：页面大标题由 `title` 自动生成，正文从 `##` 开始，不要再写 `#`（首页类页面除外）。
+- **图片**：放进 `media/<文章文件名>/`，用 `![说明](media/<文章文件名>/xxx.png)` 引用。
+- **新增分类**：在 `docs/posts/` 下建目录，并在 `config.ts` 的 `POST_CATEGORIES` 里加上中文名。
+
+### 更新 RyansRenderingKit 文档
+
+页面在 `docs/libs/RyansRenderingKit/`，侧边栏顺序在 `config.ts` 的 `sidebar`，显示的名字是各页的 `title`。加一页时：新建 `Xxx.md`，写上 `title` 和 `permalink: /RyansRenderingKit/Xxx/`，再把 `'Xxx'` 加进 `sidebar`。图片放进 `docs/libs/RyansRenderingKit/media/<页面名>/`。
+
 ## 文件一览
 
 | 文件 | 作用 |
@@ -22,16 +55,16 @@
 | `docs/.vuepress/mirrors/` | 镜像站点的风格覆盖 CSS 和桥接脚本 |
 | `scripts/mirror.mjs` | 抓取镜像站点的脚本，`pnpm docs:build` 会先运行它 |
 | `.github/workflows/refresh-mirrors.yml` | 每天让 Cloudflare 重新构建一次，跟上镜像原站的更新（需要设置，见「镜像站点」） |
-| `docs/tools/` | 镜像工具的页面（mcdelta 检索、Redstone Modeler） |
+| `docs/tools/` | 网页工具的页面（镜像工具、Plume 编辑器、Flashback 轨道生成器等） |
 | `tools/plume-editor/` | Plume 编辑器的源码（见「Plume 编辑器」） |
 | `docs/.vuepress/public/editor/` | Plume 编辑器的构建产物，部署后地址是 `/editor/`（别手改，改源码后重新构建） |
 | `docs/.vuepress/public/about/` | 「关于」页用到的图片 |
 | `docs/.vuepress/styles/index.css` | 全站配色（浅色 / 深色两套） |
 | `docs/.vuepress/styles/slant.css` | 全站形状规则：无圆角、发丝线、平行四边形、标题字体 |
 | `docs/.vuepress/config.ts` | 字体链接、文章数据插件、`date` → `createTime` 的日期修正 |
-| `docs/images/Bg.png` | 背景图原图 |
-| `docs/images/bg-main.jpg` | `Bg.png` 的压缩版（约 80KB）：「关于」页首屏窗口；不支持 WebGL 的浏览器里代替分形背景 |
-| `docs/images/bg-cube.jpg` | 默认封面图（方块，约 100KB）：首页和 `SlantHero` 的斜切窗口 |
+| `docs/.vuepress/assets/bg-main-original.png` | 背景图原图 |
+| `docs/.vuepress/assets/bg-main.jpg` | `bg-main-original.png` 的压缩版（约 80KB）：「关于」页首屏窗口；不支持 WebGL 的浏览器里代替分形背景 |
+| `docs/.vuepress/assets/bg-cube.jpg` | 默认封面图（方块，约 100KB）：首页和 `SlantHero` 的斜切窗口 |
 
 ## 本地预览
 
@@ -168,7 +201,7 @@ fractal: about
 - 排查问题用的开关（加在地址后面）：`?fx-noblur` 关掉面板背景模糊、`?fx-noshadow` 关掉文字影子、`?fractal-off` 不渲染分形、`?fractal-nocache` 不缓存清晰画面。
 - 调节器里的「性能分析」把一帧的每个步骤单独计时（分形本身、非整数幂次 / 迭代减半 / 半分辨率三种对照、运动模糊、光晕、柔焦、光迹、合成），并显示显卡名称，可以「复制结果」发回来。
 - 系统设置了「减少动态效果」时，分形不随滚动变化。
-- 浏览器不支持 WebGL 时，背景换成静态图 `docs/images/bg-main.jpg`。
+- 浏览器不支持 WebGL 时，背景换成静态图 `docs/.vuepress/assets/bg-main.jpg`。
 - 渲染代码与编辑器完全相同（`shaders.ts`）。改了其中一边的计算方式，另一边也要改，否则编辑器里调好的样子和博客上不一致。
 
 ### 用图片代替分形
@@ -198,7 +231,7 @@ config:
 
 1. 把图片放进 `docs/.vuepress/public/` 下（例如 `docs/.vuepress/public/images/home-cover.jpg`）。
 2. 用 `/` 开头的路径引用，路径从 `public/` 之后开始写。也可以直接填 `https://` 开头的完整地址。
-3. 不写时用 `docs/images/bg-cube.jpg`。
+3. 不写时用 `docs/.vuepress/assets/bg-cube.jpg`。
 
 建议：封面图会被斜切窗口裁掉左右两角，主体放在画面中间。窗口在横屏下约为 16:7 到 16:9。用 JPG 或 WebP，控制在 300KB 以内。
 
@@ -390,7 +423,7 @@ frontmatter 里必须写 `pageLayout: page`，页面才会铺满宽度（没有�
 补充说明：
 
 - **`span`**：同一行的 `span` 加起来最好等于 12。平板上 `span` ≤ 6 的格子占半行，其它占整行；手机上所有格子都占整行。
-- **图片**：站内图片放在 `docs/.vuepress/public/` 下，用 `/` 开头引用（例如 `image="/about/pfp.png"`）；也可以填 `https://` 地址。`background`、`cover` 还可以直接写 `bg-main`（`docs/images/bg-main.jpg`，分形图）或 `bg-cube`（`docs/images/bg-cube.jpg`，方块）。正文里的 Markdown 图片（`![](...)`）照常可用。
+- **图片**：站内图片放在 `docs/.vuepress/public/` 下，用 `/` 开头引用（例如 `image="/about/pfp.png"`）；也可以填 `https://` 地址。`background`、`cover` 还可以直接写 `bg-main`（`docs/.vuepress/assets/bg-main.jpg`，分形图）或 `bg-cube`（`docs/.vuepress/assets/bg-cube.jpg`，方块）。正文里的 Markdown 图片（`![](...)`）照常可用。
 - **把头像钉在背景图里**：`SlantHero` 写了 `image-size` 时，前景图的位置按**背景图**计算，而不是按窗口：`image-x` / `image-y` 是前景图中心在背景图上的位置（百分比），`image-size` 是前景图宽度占背景图宽度的百分比。窗口在不同屏幕上裁切的范围不同，但前景图始终停在背景图的同一位置。「关于」页的头像就是这样放进分形中央的暗框里的：
 
   ```md
@@ -415,7 +448,7 @@ frontmatter 里必须写 `pageLayout: page`，页面才会铺满宽度（没有�
 - **文章头**：工具栏的「文章头」按钮在最上面插入 `title / date / permalink / tags` 模板，`date` 是今天（本地日期）；文章里已经有 frontmatter 时，只把 `date` 改成今天。
 - **预览是近似的**：由 markdown-it 模拟 plume 语法，自定义 Vue 组件（`<VoxelShape>` 之类）只显示成标签，不执行。真实效果以部署后的页面为准。
 - **自动保存**：改动自动存在本机浏览器里，刷新、重开都会恢复。导入文件、打开仓库文章、新建时，被替换的内容会先备份，可在菜单里「恢复被替换的内容」。
-- **GitHub 同步（可选）**：菜单里填入细粒度 Token，就能列出、打开并提交 `docs/posts/` 里的文章。Token 在 GitHub → Settings → Developer settings → Fine-grained tokens 生成：只选这个仓库，权限只给 Contents 的 Read and write，有效期设短一点。Token 只存在页面的 sessionStorage 里，关闭标签页就清除，不要写进代码或发给别人。提交到 `main` 会触发博客部署。
+- **GitHub 同步（可选）**：菜单里填入细粒度 Token，就能列出、打开并提交 `docs/posts/`（含各分类目录）里的文章。Token 在 GitHub → Settings → Developer settings → Fine-grained tokens 生成：只选这个仓库，权限只给 Contents 的 Read and write，有效期设短一点。Token 只存在页面的 sessionStorage 里，关闭标签页就清除，不要写进代码或发给别人。提交到 `main` 会触发博客部署。
 - **样式**：配色、字体、方正与平行四边形都取自 `styles/index.css` 和 `styles/slant.css`，修改在 `tools/plume-editor/src/style.css`（变量名和博客的 `--vp-c-*` 一一对应）。深浅色跟随博客：内嵌时实时跟随博客页面，单独打开时读博客保存的设置（没有则跟随系统）；地址加 `?theme=light` 或 `?theme=dark` 可以强制指定。
 
 改了源码之后重新构建（产物输出到 `docs/.vuepress/public/editor/`，需要连同源码一起提交，因为部署时不会构建它）：
@@ -510,7 +543,7 @@ description: 一句话介绍。
 
 「项目」页（`docs/projects/README.md`）的卡片由 `<NavPage />` 显示；`<NavPage :exclude="['模组']" />` 可以不显示某些分类。现在「模组」分类由上方的 modsite 镜像代替，但 `data.js` 里的模组条目仍然保留：首页的「展示项目」（`homeConfig.ts` 的 `featuredProjects`）和项目数用的是它们。
 
-**站内链接请写成 `/` 开头的路径**（例如 `/RyansRenderingKit/Overview`），不要写 `https://hotpad100c.github.io/...`：博客现在由 Cloudflare Pages 提供，`hotpad100c.github.io` 这个地址下已经没有博客了（`hotpad100c.github.io/Redstone-Modeler/` 等其它仓库的项目站点不受影响）。
+**站内链接请写成 `/` 开头的路径**（例如 `/RyansRenderingKit/Overview/`），不要写 `https://hotpad100c.github.io/...`：博客现在由 Cloudflare Pages 提供，`hotpad100c.github.io` 这个地址下已经没有博客了（`hotpad100c.github.io/Redstone-Modeler/` 等其它仓库的项目站点不受影响）。
 
 ### 静态快照（GTMC）
 

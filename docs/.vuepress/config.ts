@@ -42,6 +42,14 @@ const serveMirror = async (req: any, res: any, next: () => void) => {
   } catch { next() }
 }
 
+/** docs/posts/ 下的分类目录 → 网站上显示的分类名，按这里的顺序排列 */
+const POST_CATEGORIES: Record<string, string> = {
+  'block-updates': '方块更新',
+  'redstone': '红石',
+  'entities': '实体',
+  'client': '客户端与渲染',
+}
+
 /** 把 frontmatter 的 date（Date 或 "2026–7-4" 之类的字符串）转成 Plume 的 createTime 格式 */
 function dateToCreateTime(d: unknown): string | undefined {
   const s = d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? '')
@@ -107,6 +115,11 @@ export default defineUserConfig({
         tags: true,
         archives: true,
         categories: true,
+        categoriesTransform: list => list.map(c => ({
+          ...c,
+          name: POST_CATEGORIES[c.name] ?? c.name,
+          sort: c.name in POST_CATEGORIES ? Object.keys(POST_CATEGORIES).indexOf(c.name) : c.sort,
+        })),
         postList: true,
         postCover: 'right',
         pagination: 10,
@@ -122,7 +135,7 @@ export default defineUserConfig({
       },
       {
         type: 'doc',
-        dir: 'RyansRenderingKit',
+        dir: 'libs/RyansRenderingKit',
         linkPrefix: '/RyansRenderingKit/',
         title: 'Ryan\'sRenderingKit',
         sidebar: ['Overview', 'QuickStart', 'Transformer', 'Examples', 'Customization', 'Details'],

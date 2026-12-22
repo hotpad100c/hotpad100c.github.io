@@ -1,8 +1,7 @@
 ---
+title: Minecraft ClientPacketListener.java 中出现的 Packet
 permalink: /mcCodeIndex/ClientPackets
 ---
-# Minecraft ClientPacketListener.java 中出现的 Packet
-
 
 数据来源于代码解析（imports 和方法使用），覆盖所有提及的 ~120 个数据包。**由Grok索引与分析，需人工核查**
 

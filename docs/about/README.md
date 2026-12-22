@@ -13,7 +13,7 @@ pageLayout: page
 <!--
   背景：整页是实时渲染的分形（参数在 docs/.vuepress/components/fractal/fractalPages.json 的 about）；
   首屏窗口用 bg-main（分形图），头像钉在分形中央的暗框里。
-  image-x / image-y / image-size 是按 docs/images/Bg.png 量出来的：中央暗区的内切圆圆心约在 (49.8%, 49.2%)，
+  image-x / image-y / image-size 是按 docs/.vuepress/assets/bg-main-original.png 量出来的：中央暗区的内切圆圆心约在 (49.8%, 49.2%)，
   直径约为图宽的 19.4%；头像宽 15.8% 时整个头像都在圆内。换背景图后需要重新调整这三个值。
   image-fill="80"：头像占窗口宽度的 80%（窗口为竖长的平行四边形，背景图围绕头像放大）。
 -->
