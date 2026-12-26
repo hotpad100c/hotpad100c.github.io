@@ -1,5 +1,5 @@
 /**
- * RRK 文档专用样式。config.ts 的 extendsPage 给 /RyansRenderingKit/ 下的页面加上 rrk-doc，
+ * 库文档专用样式。config.ts 的 extendsPage 给 /RyansRenderingKit/ 和 /Vector3/ 下的页面加上 rrk-doc，
  * 这里的规则都以它开头，不影响博客文章和其他页面。
  */
 @media (min-width: 960px) {
