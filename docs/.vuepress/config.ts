@@ -92,9 +92,9 @@ const homePostsPlugin = (): Plugin => ({
 })
 
 export default defineUserConfig({
-  // RRK 文档的加宽布局（styles/rrk.css）和示例语法（rrkExamples.ts）
+  // 库文档（RyansRenderingKit、Vector3）的加宽布局（styles/rrk.css）和示例语法（rrkExamples.ts）
   extendsPage: (page) => {
-    if (!page.path.startsWith('/RyansRenderingKit/')) return
+    if (!/^\/(RyansRenderingKit|Vector3)\//.test(page.path)) return
     page.frontmatter.pageClass = page.path.endsWith('/Examples/') ? 'rrk-doc rrk-examples' : 'rrk-doc'
   },
   extendsMarkdown: (md) => { rrkExamples(md) },
@@ -154,6 +154,19 @@ export default defineUserConfig({
         linkPrefix: '/RyansRenderingKit/v1/',
         title: 'Ryan\'sRenderingKit 1.x',
         sidebar: ['Overview', 'QuickStart', 'Transformer', 'Examples', 'Customization', 'Details'],
+      },
+      {
+        type: 'doc',
+        dir: 'libs/Vector3',
+        linkPrefix: '/Vector3/',
+        title: 'Vector3',
+        sidebar: [
+          'Overview', 'QuickStart',
+          { text: '画面里的东西', items: ['Shapes', 'TextMedia', 'Particles', 'AreaBlast', 'EntityPose', 'Lights'] },
+          { text: '镜头与后期', items: ['Camera', 'ScreenVFX'] },
+          { text: '编辑', items: ['Viewport', 'Timeline', 'Expressions', 'ClipsPrefabs'] },
+          'Faq',
+        ],
       },
       
     ],

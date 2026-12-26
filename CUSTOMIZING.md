@@ -51,6 +51,14 @@ RRK 页面比博客其他页面宽，样式在 `styles/rrk.css`，只对带 `rrk
 
 标签页里再放提示块时，外层标签页要用四个冒号 `::::`。
 
+### 更新 Vector3 文档
+
+页面在 `docs/libs/Vector3/`，网址是 `/Vector3/...`，侧边栏分组在 `config.ts` 的 `sidebar`。版式和 RRK 文档共用 `styles/rrk.css`。
+
+画面用 `@media 名字 说明`（单独一行），文件放在 `docs/.vuepress/public/Vector3/media/`，规则同上：静态图 `名字.webp`，会动的再加无声的 `名字.mp4`。`ui_` 开头的是编辑器截图，`ab_` 开头的是特效对比图（左关右开）。Vector3 没有示例代码，不用 `@example` 和 `@snippet`。
+
+界面文字以模组的 `lang/zh_cn.json` 为准；模组更新后，先核对「已知问题」几处是否已经修好。
+
 ## 文件一览
 
 | 文件 | 作用 |
