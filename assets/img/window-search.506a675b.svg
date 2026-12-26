@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="375" viewBox="0 0 880 500" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="14" fill="#1f2933">
+<rect width="880" height="500" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">求一个样本的 vₓ 窗口（出生 x = 20.6690，第 8 tick）</text>
+<text x="60.0" y="70.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">第一步：二分找“第 8 tick 前碰到墙”的分界</text>
+<rect x="60.0" y="190.0" width="190.9" height="26.0" fill="#e4e7eb" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<rect x="250.9" y="190.0" width="569.1" height="26.0" fill="#fde68a" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<text x="155.4" y="208.0" font-size="13" text-anchor="middle" fill="#7b8794" font-weight="normal">没碰到</text>
+<text x="535.4" y="208.0" font-size="13" text-anchor="middle" fill="#8d6e00" font-weight="normal">碰到了（贴面、嵌入或被挡）</text>
+<line x1="60.0" y1="216.0" x2="820.0" y2="216.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="216.0" x2="60.0" y2="222.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="60.0" y="238.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">0（均值）</text>
+<line x1="820.0" y1="216.0" x2="820.0" y2="222.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="820.0" y="238.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">0.11485（上限）</text>
+<circle cx="440.0" cy="98.0" r="7" fill="#c9a227"/>
+<text x="440.0" y="102.0" font-size="10" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<circle cx="250.0" cy="114.0" r="7" fill="#9aa5b1"/>
+<text x="250.0" y="118.0" font-size="10" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="345.0" cy="130.0" r="7" fill="#c9a227"/>
+<text x="345.0" y="134.0" font-size="10" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+<circle cx="297.5" cy="146.0" r="7" fill="#c9a227"/>
+<text x="297.5" y="150.0" font-size="10" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+<circle cx="273.8" cy="162.0" r="7" fill="#c9a227"/>
+<text x="273.8" y="166.0" font-size="10" text-anchor="middle" fill="#ffffff" font-weight="bold">5</text>
+<circle cx="261.9" cy="178.0" r="7" fill="#c9a227"/>
+<text x="261.9" y="182.0" font-size="10" text-anchor="middle" fill="#ffffff" font-weight="bold">6</text>
+<line x1="250.9" y1="186.0" x2="250.9" y2="254.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="250.9" y="270.0" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="bold">t = 0.0288456007</text>
+<text x="820.0" y="270.0" font-size="13" text-anchor="end" fill="#7b8794" font-weight="normal">共二分 46 次</text>
+<text x="60.0" y="330.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">第二步：从 t 往外走，找嵌入窗口（横轴为离 t 的距离，对数刻度）</text>
+<rect x="60.0" y="400.0" width="206.6" height="26.0" fill="#fde68a" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<rect x="266.6" y="400.0" width="396.8" height="26.0" fill="#15803d" fill-opacity="0.25" stroke="none" stroke-width="1.0"/>
+<rect x="663.5" y="400.0" width="156.5" height="26.0" fill="#fecaca" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<text x="163.3" y="418.0" font-size="12" text-anchor="middle" fill="#8d6e00" font-weight="normal">贴面</text>
+<text x="465.0" y="418.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">嵌入窗口</text>
+<text x="741.7" y="418.0" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="normal">超过 1E-7，被挡住</text>
+<line x1="60.0" y1="426.0" x2="820.0" y2="426.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="426.0" x2="60.0" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="60.0" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-15</text>
+<line x1="144.4" y1="426.0" x2="144.4" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="144.4" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-14</text>
+<line x1="228.9" y1="426.0" x2="228.9" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="228.9" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-13</text>
+<line x1="313.3" y1="426.0" x2="313.3" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="313.3" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-12</text>
+<line x1="397.8" y1="426.0" x2="397.8" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="397.8" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-11</text>
+<line x1="482.2" y1="426.0" x2="482.2" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="482.2" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-10</text>
+<line x1="566.7" y1="426.0" x2="566.7" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="566.7" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-9</text>
+<line x1="651.1" y1="426.0" x2="651.1" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="651.1" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-8</text>
+<line x1="735.6" y1="426.0" x2="735.6" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="735.6" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-7</text>
+<line x1="820.0" y1="426.0" x2="820.0" y2="432.0" stroke="#1f2933" stroke-width="1"/>
+<text x="820.0" y="448.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">1E-6</text>
+<circle cx="144.4" cy="390.0" r="5" fill="#9aa5b1"/>
+<circle cx="195.3" cy="390.0" r="5" fill="#9aa5b1"/>
+<circle cx="246.1" cy="390.0" r="5" fill="#9aa5b1"/>
+<circle cx="297.0" cy="390.0" r="6" fill="#15803d"/>
+<text x="144.4" y="376.0" font-size="12" text-anchor="start" fill="#7b8794" font-weight="normal">步长 1E-14 起，每次 ×4</text>
+<circle cx="347.8" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="398.6" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="449.5" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="500.3" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="551.2" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="602.0" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="652.9" cy="390.0" r="6" fill="#15803d"/>
+<circle cx="703.7" cy="390.0" r="5" fill="#dc2626"/>
+<line x1="266.6" y1="396.0" x2="266.6" y2="464.0" stroke="#15803d" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="266.6" y="480.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">lo</text>
+<line x1="663.5" y1="396.0" x2="663.5" y2="464.0" stroke="#15803d" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="663.5" y="480.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">hi</text>
+<text x="820.0" y="480.0" font-size="13" text-anchor="end" fill="#7b8794" font-weight="normal">两端各二分 44 次</text>
+</svg>

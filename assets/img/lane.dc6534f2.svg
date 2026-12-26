@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="825" height="375" viewBox="0 0 1100 500" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="14" fill="#1f2933">
+<rect width="1100" height="500" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">侧向通道容差（侧视）</text>
+<text x="40.0" y="90.0" font-size="17" text-anchor="start" fill="#15803d" font-weight="bold">嵌入深度 ≤ 1E-7</text>
+<rect x="340.0" y="120.0" width="130.0" height="250.0" fill="#c9a227" fill-opacity="1.0" stroke="#8d6e00" stroke-width="1.0"/>
+<rect x="340.0" y="370.0" width="130.0" height="50.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="405.0" y="144.0" font-size="13" text-anchor="middle" fill="#8d6e00" font-weight="bold">炼药锅最西侧壁</text>
+<line x1="340.0" y1="330.0" x2="470.0" y2="330.0" stroke="#8d6e00" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="405.0" y="355.0" font-size="12" text-anchor="middle" fill="#8d6e00" font-weight="normal">锅底</text>
+<rect x="200.0" y="206.0" width="160.0" height="110.0" fill="#dbeafe" fill-opacity="0.9" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="260.0" y="261.0" font-size="13" text-anchor="middle" fill="#3b82f6" font-weight="bold">物品实体</text>
+<line x1="184.0" y1="216.0" x2="184.0" y2="356.0" stroke="#3b82f6" stroke-width="2"/>
+<polygon points="184.0,356.0 180.5,347.7 187.5,347.7" fill="#3b82f6"/>
+<rect x="240.0" y="316.0" width="80.0" height="104.0" fill="#15803d" fill-opacity="0.1" stroke="none" stroke-width="1.0"/>
+<line x1="320.0" y1="186.0" x2="320.0" y2="420.0" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="316.0" y="180.0" font-size="12" text-anchor="end" fill="#15803d" font-weight="normal">maxX − 1E-7</text>
+<text x="340.0" y="438.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">x = 21</text>
+<text x="40.0" y="470.0" font-size="14" text-anchor="start" fill="#15803d" font-weight="bold">无阻挡</text>
+<text x="600.0" y="90.0" font-size="17" text-anchor="start" fill="#dc2626" font-weight="bold">嵌入深度 &gt; 1E-7</text>
+<rect x="900.0" y="120.0" width="130.0" height="250.0" fill="#c9a227" fill-opacity="1.0" stroke="#8d6e00" stroke-width="1.0"/>
+<rect x="900.0" y="370.0" width="130.0" height="50.0" fill="#f8fafc" fill-opacity="1.0" stroke="#9aa5b1" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="965.0" y="144.0" font-size="13" text-anchor="middle" fill="#8d6e00" font-weight="bold">炼药锅最西侧壁</text>
+<line x1="900.0" y1="330.0" x2="1030.0" y2="330.0" stroke="#8d6e00" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="965.0" y="355.0" font-size="12" text-anchor="middle" fill="#8d6e00" font-weight="normal">锅底</text>
+<rect x="820.0" y="206.0" width="160.0" height="110.0" fill="#dbeafe" fill-opacity="0.9" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="880.0" y="261.0" font-size="13" text-anchor="middle" fill="#3b82f6" font-weight="bold">物品实体</text>
+<line x1="804.0" y1="216.0" x2="804.0" y2="356.0" stroke="#3b82f6" stroke-width="2"/>
+<polygon points="804.0,356.0 800.5,347.7 807.5,347.7" fill="#3b82f6"/>
+<rect x="860.0" y="316.0" width="80.0" height="104.0" fill="#dc2626" fill-opacity="0.1" stroke="none" stroke-width="1.0"/>
+<line x1="940.0" y1="186.0" x2="940.0" y2="420.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="936.0" y="180.0" font-size="12" text-anchor="end" fill="#dc2626" font-weight="normal">maxX − 1E-7</text>
+<text x="900.0" y="438.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">x = 21</text>
+<rect x="900.0" y="330.0" width="40.0" height="40.0" fill="#dc2626" fill-opacity="0.8" stroke="#dc2626" stroke-width="1.0"/>
+<text x="600.0" y="470.0" font-size="14" text-anchor="start" fill="#dc2626" font-weight="bold">被锅底阻挡</text>
+</svg>
