@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="280" viewBox="0 0 880 374" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="14" fill="#1f2933">
+<rect width="880" height="374" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">模型树（示意）</text>
+<line x1="180.0" y1="90.0" x2="90.0" y2="200.0" stroke="#7b8794" stroke-width="1.4"/>
+<line x1="180.0" y1="90.0" x2="270.0" y2="200.0" stroke="#7b8794" stroke-width="1.4"/>
+<line x1="270.0" y1="200.0" x2="200.0" y2="310.0" stroke="#7b8794" stroke-width="1.4"/>
+<line x1="270.0" y1="200.0" x2="340.0" y2="310.0" stroke="#7b8794" stroke-width="1.4"/>
+<rect x="110.0" y="71.0" width="140.0" height="38.0" rx="8" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="180.0" y="95.0" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">u ≤ 阈值 1？</text>
+<rect x="200.0" y="181.0" width="140.0" height="38.0" rx="8" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="270.0" y="205.0" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">u ≤ 阈值 2？</text>
+<rect x="30.0" y="173.0" width="120.0" height="54.0" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<text x="90.0" y="205.0" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal"></text>
+<text x="90.0" y="196.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">叶子 A</text>
+<text x="90.0" y="215.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">直线 + 容差</text>
+<rect x="140.0" y="283.0" width="120.0" height="54.0" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<text x="200.0" y="315.0" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal"></text>
+<text x="200.0" y="306.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">叶子 B</text>
+<text x="200.0" y="325.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">直线 + 容差</text>
+<rect x="280.0" y="283.0" width="120.0" height="54.0" rx="8" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="1.4"/>
+<text x="340.0" y="315.0" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal"></text>
+<text x="340.0" y="306.0" font-size="14" text-anchor="middle" fill="#7b8794" font-weight="bold">叶子 C</text>
+<text x="340.0" y="325.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">精度太低，不用</text>
+<text x="135.0" y="140.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">是</text>
+<text x="232.0" y="140.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">否</text>
+<text x="225.0" y="255.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">是</text>
+<text x="313.0" y="255.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">否</text>
+<rect x="470.0" y="70.0" width="380.0" height="260.0" fill="#ffffff" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<circle cx="519.2" cy="245.9" r="2.6" fill="#15803d"/>
+<circle cx="481.0" cy="268.7" r="2.6" fill="#15803d"/>
+<circle cx="551.5" cy="228.3" r="2.6" fill="#15803d"/>
+<circle cx="547.1" cy="229.9" r="2.6" fill="#15803d"/>
+<circle cx="475.7" cy="275.2" r="2.6" fill="#15803d"/>
+<circle cx="483.8" cy="269.2" r="2.6" fill="#15803d"/>
+<circle cx="534.5" cy="237.7" r="2.6" fill="#15803d"/>
+<circle cx="503.9" cy="258.1" r="2.6" fill="#15803d"/>
+<circle cx="565.4" cy="216.6" r="2.6" fill="#15803d"/>
+<circle cx="530.3" cy="241.8" r="2.6" fill="#15803d"/>
+<circle cx="618.4" cy="182.5" r="2.6" fill="#15803d"/>
+<circle cx="514.0" cy="249.7" r="2.6" fill="#15803d"/>
+<circle cx="491.9" cy="263.1" r="2.6" fill="#15803d"/>
+<circle cx="594.1" cy="200.4" r="2.6" fill="#15803d"/>
+<circle cx="497.5" cy="263.8" r="2.6" fill="#15803d"/>
+<circle cx="526.6" cy="244.7" r="2.6" fill="#15803d"/>
+<circle cx="553.3" cy="226.0" r="2.6" fill="#15803d"/>
+<circle cx="501.3" cy="258.4" r="2.6" fill="#15803d"/>
+<circle cx="573.4" cy="216.0" r="2.6" fill="#15803d"/>
+<circle cx="559.0" cy="222.4" r="2.6" fill="#15803d"/>
+<circle cx="538.9" cy="236.8" r="2.6" fill="#15803d"/>
+<circle cx="576.2" cy="208.9" r="2.6" fill="#15803d"/>
+<circle cx="507.1" cy="257.5" r="2.6" fill="#15803d"/>
+<circle cx="603.0" cy="197.3" r="2.6" fill="#15803d"/>
+<circle cx="580.9" cy="211.2" r="2.6" fill="#15803d"/>
+<circle cx="487.9" cy="261.1" r="2.6" fill="#15803d"/>
+<circle cx="533.6" cy="238.8" r="2.6" fill="#15803d"/>
+<circle cx="544.3" cy="233.5" r="2.6" fill="#15803d"/>
+<polygon points="470.0,271.5 622.0,177.9 622.0,190.9 470.0,284.5" fill="#15803d" fill-opacity="0.18"/>
+<line x1="470.0" y1="278.0" x2="622.0" y2="184.4" stroke="#15803d" stroke-width="2"/>
+<circle cx="627.2" cy="186.0" r="2.6" fill="#15803d"/>
+<circle cx="698.2" cy="180.4" r="2.6" fill="#15803d"/>
+<circle cx="738.4" cy="174.0" r="2.6" fill="#15803d"/>
+<circle cx="701.1" cy="172.6" r="2.6" fill="#15803d"/>
+<circle cx="699.1" cy="181.3" r="2.6" fill="#15803d"/>
+<circle cx="747.6" cy="170.2" r="2.6" fill="#15803d"/>
+<circle cx="685.1" cy="178.4" r="2.6" fill="#15803d"/>
+<circle cx="715.3" cy="175.6" r="2.6" fill="#15803d"/>
+<circle cx="708.1" cy="170.7" r="2.6" fill="#15803d"/>
+<circle cx="659.9" cy="180.7" r="2.6" fill="#15803d"/>
+<circle cx="673.3" cy="179.4" r="2.6" fill="#15803d"/>
+<circle cx="683.4" cy="178.6" r="2.6" fill="#15803d"/>
+<circle cx="644.4" cy="181.4" r="2.6" fill="#15803d"/>
+<circle cx="724.2" cy="173.3" r="2.6" fill="#15803d"/>
+<circle cx="639.2" cy="182.6" r="2.6" fill="#15803d"/>
+<circle cx="737.9" cy="169.9" r="2.6" fill="#15803d"/>
+<circle cx="632.7" cy="186.4" r="2.6" fill="#15803d"/>
+<circle cx="739.5" cy="171.3" r="2.6" fill="#15803d"/>
+<circle cx="731.0" cy="171.8" r="2.6" fill="#15803d"/>
+<circle cx="677.2" cy="180.3" r="2.6" fill="#15803d"/>
+<circle cx="669.7" cy="174.6" r="2.6" fill="#15803d"/>
+<circle cx="642.1" cy="186.7" r="2.6" fill="#15803d"/>
+<circle cx="645.4" cy="181.8" r="2.6" fill="#15803d"/>
+<circle cx="686.5" cy="175.9" r="2.6" fill="#15803d"/>
+<circle cx="700.4" cy="176.4" r="2.6" fill="#15803d"/>
+<circle cx="677.7" cy="178.4" r="2.6" fill="#15803d"/>
+<circle cx="671.1" cy="185.2" r="2.6" fill="#15803d"/>
+<circle cx="713.8" cy="177.6" r="2.6" fill="#15803d"/>
+<polygon points="622.0,176.6 755.0,162.9 755.0,178.5 622.0,192.2" fill="#15803d" fill-opacity="0.18"/>
+<line x1="622.0" y1="184.4" x2="755.0" y2="170.8" stroke="#15803d" stroke-width="2"/>
+<circle cx="804.0" cy="214.1" r="2.6" fill="#9aa5b1"/>
+<circle cx="760.1" cy="185.4" r="2.6" fill="#9aa5b1"/>
+<circle cx="840.5" cy="214.4" r="2.6" fill="#9aa5b1"/>
+<circle cx="830.8" cy="240.5" r="2.6" fill="#9aa5b1"/>
+<circle cx="792.3" cy="197.7" r="2.6" fill="#9aa5b1"/>
+<circle cx="815.3" cy="202.5" r="2.6" fill="#9aa5b1"/>
+<circle cx="760.9" cy="164.7" r="2.6" fill="#9aa5b1"/>
+<circle cx="770.4" cy="175.4" r="2.6" fill="#9aa5b1"/>
+<circle cx="787.3" cy="189.5" r="2.6" fill="#9aa5b1"/>
+<circle cx="769.4" cy="178.3" r="2.6" fill="#9aa5b1"/>
+<circle cx="764.6" cy="177.2" r="2.6" fill="#9aa5b1"/>
+<circle cx="838.1" cy="215.9" r="2.6" fill="#9aa5b1"/>
+<circle cx="813.3" cy="199.1" r="2.6" fill="#9aa5b1"/>
+<circle cx="788.0" cy="182.2" r="2.6" fill="#9aa5b1"/>
+<circle cx="789.6" cy="173.1" r="2.6" fill="#9aa5b1"/>
+<circle cx="849.3" cy="206.1" r="2.6" fill="#9aa5b1"/>
+<circle cx="799.3" cy="202.5" r="2.6" fill="#9aa5b1"/>
+<circle cx="764.7" cy="174.8" r="2.6" fill="#9aa5b1"/>
+<circle cx="787.6" cy="192.2" r="2.6" fill="#9aa5b1"/>
+<circle cx="770.3" cy="154.7" r="2.6" fill="#9aa5b1"/>
+<circle cx="757.2" cy="155.1" r="2.6" fill="#9aa5b1"/>
+<circle cx="768.9" cy="183.0" r="2.6" fill="#9aa5b1"/>
+<circle cx="806.6" cy="185.5" r="2.6" fill="#9aa5b1"/>
+<circle cx="848.0" cy="220.4" r="2.6" fill="#9aa5b1"/>
+<circle cx="837.0" cy="221.0" r="2.6" fill="#9aa5b1"/>
+<circle cx="789.8" cy="200.9" r="2.6" fill="#9aa5b1"/>
+<circle cx="770.9" cy="177.2" r="2.6" fill="#9aa5b1"/>
+<circle cx="829.0" cy="229.4" r="2.6" fill="#9aa5b1"/>
+<line x1="622.0" y1="70.0" x2="622.0" y2="330.0" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="622.0" y="62.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">阈值 1</text>
+<line x1="755.0" y1="70.0" x2="755.0" y2="330.0" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="755.0" y="62.0" font-size="12" text-anchor="middle" fill="#7b8794" font-weight="normal">阈值 2</text>
+<text x="546.0" y="320.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">A</text>
+<text x="688.5" y="320.0" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">B</text>
+<text x="802.5" y="320.0" font-size="14" text-anchor="middle" fill="#7b8794" font-weight="bold">C</text>
+<text x="660.0" y="354.0" font-size="13" text-anchor="middle" fill="#7b8794" font-weight="normal">u：其余五个量之一</text>
+<text x="462.0" y="74.0" font-size="13" text-anchor="end" fill="#7b8794" font-weight="normal">窗口中心</text>
+</svg>

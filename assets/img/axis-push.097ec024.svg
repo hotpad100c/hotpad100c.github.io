@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="675" height="378" viewBox="0 0 900 504" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="14" fill="#1f2933">
+<rect width="900" height="504" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">a 轴检测范围缩进与回推</text>
+<text x="30.0" y="100.0" font-size="16" text-anchor="start" fill="#15803d" font-weight="bold">嵌入深度 5E-8</text>
+<rect x="290.0" y="140.0" width="140.0" height="32.0" fill="#c9a227" fill-opacity="1.0" stroke="#8d6e00" stroke-width="1.0"/>
+<rect x="430.0" y="140.0" width="120.0" height="32.0" fill="#f8fafc" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<rect x="550.0" y="140.0" width="120.0" height="32.0" fill="#f8fafc" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<text x="730.0" y="161.0" font-size="14" text-anchor="middle" fill="#7b8794" font-weight="normal">…</text>
+<rect x="790.0" y="140.0" width="70.0" height="32.0" fill="#c9a227" fill-opacity="1.0" stroke="#8d6e00" stroke-width="1.0"/>
+<line x1="290.0" y1="134.0" x2="290.0" y2="178.0" stroke="#dc2626" stroke-width="2"/>
+<text x="290.0" y="128.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21</text>
+<line x1="430.0" y1="134.0" x2="430.0" y2="178.0" stroke="#dc2626" stroke-width="2"/>
+<text x="430.0" y="128.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.125</text>
+<line x1="550.0" y1="134.0" x2="550.0" y2="178.0" stroke="#dc2626" stroke-width="2"/>
+<text x="550.0" y="128.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.25</text>
+<line x1="670.0" y1="134.0" x2="670.0" y2="178.0" stroke="#dc2626" stroke-width="2"/>
+<text x="670.0" y="128.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.375</text>
+<line x1="790.0" y1="134.0" x2="790.0" y2="178.0" stroke="#dc2626" stroke-width="2"/>
+<text x="790.0" y="128.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.875</text>
+<rect x="90.0" y="190.0" width="210.0" height="26.0" fill="#dbeafe" fill-opacity="0.9" stroke="#3b82f6" stroke-width="1.8"/>
+<text x="100.0" y="208.0" font-size="12" text-anchor="start" fill="#3b82f6" font-weight="bold">物品实体</text>
+<line x1="300.0" y1="140.0" x2="300.0" y2="222.0" stroke="#3b82f6" stroke-width="1.6"/>
+<line x1="282.0" y1="140.0" x2="282.0" y2="222.0" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="278.0" y="236.0" font-size="11" text-anchor="end" fill="#7b8794" font-weight="normal">maxX − 1E-7</text>
+<line x1="294.0" y1="252.0" x2="360.0" y2="252.0" stroke="#1f2933" stroke-width="1.8"/>
+<polygon points="360.0,252.0 351.7,255.5 351.7,248.5" fill="#1f2933"/>
+<text x="294.0" y="270.0" font-size="12" text-anchor="start" fill="#1f2933" font-weight="normal">从此格起查找实心体素</text>
+<line x1="314.0" y1="203.0" x2="292.0" y2="203.0" stroke="#15803d" stroke-width="2.4"/>
+<polygon points="292.0,203.0 300.3,199.5 300.3,206.5" fill="#15803d"/>
+<text x="294.0" y="290.0" font-size="12" text-anchor="start" fill="#15803d" font-weight="bold">newDistance = −5E-8 ≥ −1E-7：回推至墙面</text>
+<text x="30.0" y="330.0" font-size="16" text-anchor="start" fill="#dc2626" font-weight="bold">嵌入深度 2E-7</text>
+<rect x="290.0" y="370.0" width="140.0" height="32.0" fill="#c9a227" fill-opacity="1.0" stroke="#8d6e00" stroke-width="1.0"/>
+<rect x="430.0" y="370.0" width="120.0" height="32.0" fill="#f8fafc" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<rect x="550.0" y="370.0" width="120.0" height="32.0" fill="#f8fafc" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<text x="730.0" y="391.0" font-size="14" text-anchor="middle" fill="#7b8794" font-weight="normal">…</text>
+<rect x="790.0" y="370.0" width="70.0" height="32.0" fill="#c9a227" fill-opacity="1.0" stroke="#8d6e00" stroke-width="1.0"/>
+<line x1="290.0" y1="364.0" x2="290.0" y2="408.0" stroke="#dc2626" stroke-width="2"/>
+<text x="290.0" y="358.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21</text>
+<line x1="430.0" y1="364.0" x2="430.0" y2="408.0" stroke="#dc2626" stroke-width="2"/>
+<text x="430.0" y="358.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.125</text>
+<line x1="550.0" y1="364.0" x2="550.0" y2="408.0" stroke="#dc2626" stroke-width="2"/>
+<text x="550.0" y="358.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.25</text>
+<line x1="670.0" y1="364.0" x2="670.0" y2="408.0" stroke="#dc2626" stroke-width="2"/>
+<text x="670.0" y="358.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.375</text>
+<line x1="790.0" y1="364.0" x2="790.0" y2="408.0" stroke="#dc2626" stroke-width="2"/>
+<text x="790.0" y="358.0" font-size="11" text-anchor="middle" fill="#7b8794" font-weight="normal">21.875</text>
+<rect x="90.0" y="420.0" width="236.0" height="26.0" fill="#dbeafe" fill-opacity="0.9" stroke="#3b82f6" stroke-width="1.8"/>
+<text x="100.0" y="438.0" font-size="12" text-anchor="start" fill="#3b82f6" font-weight="bold">物品实体</text>
+<line x1="326.0" y1="370.0" x2="326.0" y2="452.0" stroke="#3b82f6" stroke-width="1.6"/>
+<line x1="308.0" y1="370.0" x2="308.0" y2="452.0" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="304.0" y="466.0" font-size="11" text-anchor="end" fill="#7b8794" font-weight="normal">maxX − 1E-7</text>
+<line x1="434.0" y1="482.0" x2="786.0" y2="482.0" stroke="#1f2933" stroke-width="1.8"/>
+<polygon points="786.0,482.0 777.7,485.5 777.7,478.5" fill="#1f2933"/>
+<text x="434.0" y="500.0" font-size="12" text-anchor="start" fill="#1f2933" font-weight="normal">从此格起查找实心体素</text>
+<text x="434.0" y="342.0" font-size="12" text-anchor="start" fill="#dc2626" font-weight="bold">跳过墙体所在体素，无阻挡</text>
+<text x="890.0" y="490.0" font-size="12" text-anchor="end" fill="#7b8794" font-weight="normal">嵌入深度已放大显示</text>
+</svg>

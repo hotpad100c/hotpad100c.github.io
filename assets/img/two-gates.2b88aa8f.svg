@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="622" height="362" viewBox="0 0 830 482" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="14" fill="#1f2933">
+<rect width="830" height="482" fill="#ffffff"/>
+<defs><filter id="water" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.247 0 0 0 0 0 0.463 0 0 0 0 0 0.894 0 0 0 0 0 0.85 0"/></filter></defs>
+<text x="20.0" y="34.0" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">两步碰撞判定（俯视）</text>
+<text x="50.0" y="76.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">第一步：收集碰撞箱</text>
+<rect x="50.0" y="90.0" width="330.0" height="330.0" fill="#ffffff" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<g opacity="0.3"><svg x="270.0" y="90.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+</g>
+<svg x="270.0" y="200.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<svg x="270.0" y="310.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<g opacity="0.3"><svg x="50.0" y="90.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+</g>
+<svg x="160.0" y="310.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<line x1="50.0" y1="90.0" x2="50.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="50.0" y1="90.0" x2="380.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="160.0" y1="90.0" x2="160.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="50.0" y1="200.0" x2="380.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="270.0" y1="90.0" x2="270.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="50.0" y1="310.0" x2="380.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="380.0" y1="90.0" x2="380.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="50.0" y1="420.0" x2="380.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<rect x="72.0" y="211.0" width="264.0" height="143.0" fill="#e0e7ff" fill-opacity="0.75" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="5,3"/>
+<rect x="72.0" y="211.0" width="44.0" height="44.0" fill="#dbeafe" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.8"/>
+<rect x="292.0" y="310.0" width="44.0" height="44.0" fill="none" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="470.0" y="76.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">第二步：逐轴算位移</text>
+<rect x="470.0" y="90.0" width="330.0" height="330.0" fill="#ffffff" fill-opacity="1.0" stroke="#cbd2d9" stroke-width="1.0"/>
+<g opacity="0.3"><svg x="690.0" y="90.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+</g>
+<svg x="690.0" y="200.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<svg x="690.0" y="310.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<g opacity="0.3"><svg x="470.0" y="90.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+</g>
+<svg x="580.0" y="310.0" width="110.0" height="110.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<line x1="470.0" y1="90.0" x2="470.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="470.0" y1="90.0" x2="800.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="580.0" y1="90.0" x2="580.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="470.0" y1="200.0" x2="800.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="690.0" y1="90.0" x2="690.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="470.0" y1="310.0" x2="800.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="800.0" y1="90.0" x2="800.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="470.0" y1="420.0" x2="800.0" y2="420.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<rect x="712.0" y="310.0" width="44.0" height="44.0" fill="none" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="4,3"/>
+<rect x="492.0" y="211.0" width="44.0" height="44.0" fill="none" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="536.0" y1="233.0" x2="688.0" y2="233.0" stroke="#dc2626" stroke-width="2.2"/>
+<polygon points="688.0,233.0 679.7,236.5 679.7,229.5" fill="#dc2626"/>
+<text x="613.0" y="225.0" font-size="14" text-anchor="middle" fill="#dc2626" font-weight="bold">① x 轴</text>
+<rect x="646.0" y="211.0" width="44.0" height="44.0" fill="none" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3,3"/>
+<rect x="646.0" y="266.0" width="44.0" height="44.0" fill="#dbeafe" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.8"/>
+<line x1="668.0" y1="233.0" x2="668.0" y2="288.0" stroke="#dc2626" stroke-width="2.2"/>
+<polygon points="668.0,288.0 664.5,279.7 671.5,279.7" fill="#dc2626"/>
+<text x="638.0" y="260.5" font-size="14" text-anchor="end" fill="#dc2626" font-weight="bold">② z 轴</text>
+<rect x="50.0" y="446.0" width="22.0" height="16.0" fill="#dbeafe" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="78.0" y="460.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">物品实体</text>
+<rect x="160.0" y="446.0" width="22.0" height="16.0" fill="none" fill-opacity="1.0" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="188.0" y="460.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">目标位置</text>
+<rect x="270.0" y="446.0" width="22.0" height="16.0" fill="#e0e7ff" fill-opacity="1.0" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="298.0" y="460.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">运动包围盒</text>
+<svg x="396.0" y="443.0" width="22.0" height="22.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+<text x="424.0" y="460.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">不透明：已收集</text>
+<g opacity="0.3"><svg x="554.0" y="443.0" width="22.0" height="22.0" viewBox="0 0 16 16" preserveAspectRatio="none" opacity="1.0"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42oVTQQ4EIQziuT7Au0/wyTNxEwwy1D00NY0tFBFzzkdjjPH03n/Bc2vtqGmAB23wS4w1iMN4F4qiSI5cDd4MdAVmrytbBnSyozG7TtoDR0zhKzGvvoOBo+i5fAWd7gi39fYA90ASsFpxP2PSITUn02HRdSP5Sm6w4xkTtRttXxdJoPQn3MrMqD5RpbzWPgxuZqqExD/3JU0U7AV55HfDPu91ngAAAABJRU5ErkJggg==" width="16" height="16" style="image-rendering:pixelated"/></svg>
+</g>
+<text x="582.0" y="460.0" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">半透明：未收集</text>
+</svg>
